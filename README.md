@@ -1,353 +1,352 @@
-# Chat_SocketIo - Real-Time Chat Application
+# Chat_SocketIO - Professional Chat Application
 
-<div align="center">
-
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19-61dafb?logo=react)](https://react.dev/)
-[![Express](https://img.shields.io/badge/Express-5-000000?logo=express)](https://expressjs.com/)
-[![Socket.IO](https://img.shields.io/badge/Socket.IO-4.8-010101)](https://socket.io/)
-[![Vite](https://img.shields.io/badge/Vite-6.3-purple?logo=vite)](https://vitejs.dev/)
-[![Docker](https://img.shields.io/badge/Docker-Containerized-2496ed?logo=docker)](https://www.docker.com/)
-[![License](https://img.shields.io/badge/License-MIT-green)](LICENSE)
-
-A production-grade, real-time chat application showcasing modern full-stack development practices with TypeScript, React, Express, and Socket.IO.
-
-[Features](#features) • [Tech Stack](#tech-stack) • [Quick Start](#quick-start) • [Architecture](#architecture) • [Testing](#testing) • [Contributing](#contributing)
-
-</div>
-
----
+A modern, scalable real-time chat application built with Node.js, Express, React, TypeScript, and Socket.IO.
 
 ## Features
 
-### ✨ Core Functionality
+### Core Features
+- 🔐 Secure authentication with JWT tokens
+- 💬 Real-time messaging with Socket.IO
+- 🚪 Chat rooms with member management
+- 👥 User profiles and presence detection
+- 🔔 Real-time notifications
+- 🔍 User search functionality
+- 📱 Responsive UI with Tailwind CSS
 
-- 🚀 **Real-Time Messaging** - Instant message delivery with Socket.IO
-- 👥 **Room-Based Chat** - Create and join chat rooms dynamically
-- 👀 **Online Users Display** - See who's active in each room
-- 🔌 **Automatic Reconnection** - Seamless connection recovery
-- 💬 **System Notifications** - Get alerts when users join/leave
-- 🎯 **Message History** - Last 50 messages per room
-
-### 🔒 Security
-
-- **JWT Authentication** - Secure token-based auth
-- **Input Validation** - Comprehensive XSS prevention
-- **Rate Limiting** - Prevent spam and abuse
-- **CORS Protection** - Configured cross-origin security
-- **Security Headers** - Helmet.js integration
-- **Type-Safe** - Full TypeScript strict mode
-
-### 🧪 Testing & Quality
-
-- **80%+ Test Coverage** - Comprehensive unit & integration tests
-- **Component Testing** - React components with vitest
-- **Service Testing** - Business logic isolated tests
-- **ESLint Configured** - Code quality enforcement
-- **TypeScript Strict** - Zero implicit any
-
-### 📦 DevOps & Deployment
-
-- **Docker & Compose** - Containerized dev environment
-- **Multi-Stage Build** - Optimized production image
-- **Environment Config** - 12-factor app compliant
-- **Hot Reload** - Development with live updates
-- **Production Ready** - Health checks & logging
-
----
-
-## Tech Stack
-
-| Category     | Technology             | Purpose                      |
-| ------------ | ---------------------- | ---------------------------- |
-| **Frontend** | React 19 + TypeScript  | Component-based UI           |
-|              | Vite 6                 | Fast build tool & dev server |
-|              | Socket.IO Client       | Real-time communication      |
-|              | React Router 7         | Client-side navigation       |
-|              | Tailwind CSS 4         | Utility-first styling        |
-| **Backend**  | Express 5 + TypeScript | Web framework                |
-|              | Socket.IO 4.8          | WebSocket server             |
-|              | Node.js                | JavaScript runtime           |
-| **Testing**  | Vitest                 | Lightning-fast test runner   |
-|              | @vitest/browser-react  | React component testing      |
-|              | jsdom                  | DOM simulation               |
-| **DevOps**   | Docker                 | Containerization             |
-|              | Docker Compose         | Multi-service orchestration  |
-| **Security** | JWT                    | Authentication tokens        |
-|              | Helmet.js              | Security headers             |
-|              | express-validator      | Input validation             |
-
----
+### Technical Highlights
+- **Backend**: Node.js + Express + TypeScript
+- **Frontend**: React + Vite + TypeScript
+- **Database**: PostgreSQL with Prisma ORM
+- **Real-time**: Socket.IO with authentication
+- **Security**: JWT, password hashing (argon2), XSS protection
+- **DevOps**: Docker + Docker Compose + GitHub Actions CI/CD
+- **Code Quality**: ESLint + TypeScript strict mode
 
 ## Quick Start
 
 ### Prerequisites
+- Docker & Docker Compose (recommended)
+- Node.js 20+ and npm 10+ (for local development)
+- PostgreSQL 16+ (if running without Docker)
 
-- **Node.js** 20+ ([download](https://nodejs.org/))
-- **Docker & Docker Compose** (optional, for containerized development)
-- **Git**
-
-### Installation
-
-#### 1. Clone Repository
+### Using Docker (Recommended)
 
 ```bash
-git clone https://github.com/yourusername/Chat_SocketIo.git
-cd Chat_SocketIo
-```
-
-#### 2. Install Dependencies
-
-```bash
-npm install
-```
-
-#### 3. Setup Environment
-
-```bash
+# Copy environment template
 cp .env.example .env
-# Edit .env and change JWT_SECRET to a secure value
+
+# Start development environment
+npm run docker:dev
+
+# View logs
+npm run docker:logs
+
+# Stop services
+npm run docker:dev:down
 ```
 
-#### 4. Run in Development Mode
+Application will be available at:
+- **Frontend**: http://localhost:5173
+- **Backend API**: http://localhost:3000/api
+- **Database**: localhost:5432 (postgres:postgres)
 
-**Option A: Local Development**
+### Local Development
 
 ```bash
-# Terminal 1: Start Server
+# Install dependencies
+npm install
+
+# Setup database
+npx prisma migrate dev
+
+# Start backend
 npm run server:dev
-# Server runs on http://localhost:3000
 
-# Terminal 2: Start Frontend
+# In another terminal, start frontend
 npm run dev
-# Frontend runs on http://localhost:5173
 ```
-
-**Option B: Docker Development**
-
-```bash
-docker-compose up --build
-
-# Access:
-# Frontend: http://localhost:5173
-# Backend: http://localhost:3000
-```
-
-### Usage
-
-1. **Open app** at `http://localhost:5173`
-2. **Enter username** (3-20 alphanumeric characters)
-3. **Enter room name** (e.g., "general", "random")
-4. **Click Join** and start chatting!
-5. **Messages update** in real-time for all users in the room
-
----
 
 ## Project Structure
 
 ```
-Chat_SocketIo/
-├── server/                      # Backend (Express.js)
-│   ├── config/                 # Configuration & env variables
-│   ├── middleware/             # Auth, validation, error handling
-│   ├── routes/                 # API endpoints
-│   ├── services/               # Business logic (message, user, room)
-│   ├── types/                  # Shared TypeScript interfaces
-│   ├── utils/                  # Helpers & utilities
-│   ├── __tests__/              # Server tests
-│   ├── app.ts                  # Express app
-│   ├── socket.ts               # Socket.IO setup
-│   └── index.ts                # Entry point
-│
-├── src/                        # Frontend (React)
-│   ├── components/             # React components
-│   ├── pages/                  # Page-level components
-│   ├── hooks/                  # Custom React hooks
-│   ├── services/               # Socket & API services
-│   ├── types/                  # Frontend types
-│   ├── __tests__/              # Component tests
-│   ├── App.tsx                 # Root component
-│   └── main.tsx                # React entry point
-│
-├── tests/                      # Integration tests
-├── .env.example                # Environment template
-├── docker-compose.yml          # Dev environment
-├── Dockerfile                  # Multi-stage build
-├── vitest.config.ts            # Test configuration
-├── ARCHITECTURE.md             # System design docs
-├── UPGRADE_PLAN.md             # Refactoring plan
-└── README.md                   # This file
+.
+├── backend/                    # Node.js backend
+│   ├── src/
+│   │   ├── server.ts          # Express server setup
+│   │   ├── routes/            # API route handlers
+│   │   ├── services/          # Business logic
+│   │   ├── middleware/        # Express middleware
+│   │   ├── utils/             # Utility functions
+│   │   ├── types/             # TypeScript types
+│   │   └── db.ts              # Prisma client singleton
+│   ├── prisma/
+│   │   ├── schema.prisma      # Database schema
+│   │   └── migrations/        # Database migrations
+│   └── package.json
+├── src/                        # React frontend
+│   ├── components/            # React components
+│   ├── hooks/                 # Custom React hooks
+│   ├── services/              # API client services
+│   ├── App.tsx                # Main app component
+│   └── main.tsx               # React entry point
+├── Dockerfile                  # Production image
+├── Dockerfile.dev              # Development image
+├── docker-compose.yml          # Production stack
+├── docker-compose.dev.yml      # Development stack
+└── .github/workflows/          # GitHub Actions CI/CD
 ```
 
-See [ARCHITECTURE.md](ARCHITECTURE.md) for detailed system design.
+## API Documentation
 
----
+### Authentication Endpoints
 
-## Available Scripts
+#### Register
+```http
+POST /api/auth/register
+Content-Type: application/json
 
-### Development
+{
+  "email": "user@example.com",
+  "password": "SecurePassword123!",
+  "username": "john_doe"
+}
+
+Response: { token, user }
+```
+
+#### Login
+```http
+POST /api/auth/login
+Content-Type: application/json
+
+{
+  "email": "user@example.com",
+  "password": "SecurePassword123!"
+}
+
+Response: { token, user }
+```
+
+### Room Endpoints
+```http
+GET /api/rooms                    # List all rooms
+POST /api/rooms                   # Create new room
+GET /api/rooms/:id               # Get room details
+PUT /api/rooms/:id               # Update room
+DELETE /api/rooms/:id            # Delete room
+POST /api/rooms/:id/join         # Join room
+POST /api/rooms/:id/leave        # Leave room
+GET /api/rooms/:id/members       # Get room members
+```
+
+### Message Endpoints
+```http
+GET /api/messages                # Get messages with pagination
+POST /api/messages               # Send message
+PUT /api/messages/:id            # Edit message
+DELETE /api/messages/:id         # Delete message
+GET /api/messages/search         # Search messages
+```
+
+### User Endpoints
+```http
+GET /api/users                   # List users
+GET /api/users/search            # Search users
+GET /api/users/:id               # Get user details
+PUT /api/users/:id               # Update user profile
+```
+
+## Socket.IO Events
+
+### Authentication
+```javascript
+io('http://localhost:3000', {
+  auth: { token: 'your_jwt_token' }
+})
+```
+
+### Room Events
+```javascript
+socket.emit('join-room', { roomId })
+socket.emit('leave-room', { roomId })
+socket.on('room-updated', (data) => { })
+```
+
+### Message Events
+```javascript
+socket.emit('send-message', { roomId, content })
+socket.on('new-message', (message) => { })
+socket.emit('typing', { roomId })
+socket.on('user-typing', (data) => { })
+```
+
+### Notifications
+```javascript
+socket.on('notification', (notification) => { })
+socket.emit('mark-notification-read', { notificationId })
+```
+
+## Development
+
+### Available Scripts
 
 ```bash
-npm run dev              # Start Vite dev server (frontend)
-npm run server:dev       # Start Express server with hot reload
-npm test                # Run tests in watch mode
-npm test:ui            # Run tests with UI dashboard
-npm test:coverage      # Generate coverage report
-npm run lint           # Run ESLint
-npm run build          # Production build
-npm run preview        # Preview production build
+# Backend
+npm run server:dev               # Start backend with hot-reload
+npm run server:build             # Build TypeScript
+npm run lint                     # Run ESLint
+
+# Frontend
+npm run dev                      # Start Vite dev server
+npm run build                    # Build for production
+npm run preview                  # Preview production build
+
+# Both
+npm run dev:all                  # Start both backend & frontend
+
+# Docker
+npm run docker:dev               # Start full dev stack
+npm run docker:up                # Start production stack
+npm run docker:logs              # View container logs
+npm run docker:build             # Build production image
+
+# Database
+npm run db:up                    # Start PostgreSQL
+npm run db:down                  # Stop PostgreSQL
+npm run db:studio                # Open Prisma Studio
+npx prisma migrate dev           # Create migration
+npm run db:seed                  # Seed test data
 ```
 
-### Production
+### Code Quality
 
 ```bash
-npm run build           # Build TypeScript & Vite
-npm run serve          # Serve built app
-docker build -t chat-socketio .
-docker-compose up
+npm run lint                     # Run ESLint
+npx tsc --noEmit                 # Type check
+npm run test:backend             # Run backend tests
+npm run test                     # Run frontend tests
+npm run test:coverage            # Generate coverage report
+npm run test:all                 # Run all tests
 ```
 
----
+## Deployment
 
-## Testing
-
-### Run Tests
+### Using Docker
 
 ```bash
-npm test                # Watch mode
-npm run test:ui        # Interactive UI
-npm run test:coverage  # Coverage report
+# Build production image
+npm run docker:build
+
+# Run with environment variables
+docker run -p 3000:3000 \
+  -e DATABASE_URL="postgresql://..." \
+  -e JWT_SECRET="your_secret" \
+  chat-socketio:latest
 ```
 
-### Test Coverage
+### Environment Variables
 
-- **Unit Tests**: Services and utilities
-- **Component Tests**: React components
-- **Hook Tests**: Custom hooks
-- **Integration Tests**: Socket.IO events
-- **Target**: 80%+ coverage
+See `.env.example` for all available variables. Key variables:
 
----
+```bash
+# Database
+DATABASE_URL=postgresql://user:password@host:5432/database
 
-## Architecture
+# Auth
+JWT_SECRET=your_32_char_minimum_secret_key_here
+JWT_EXPIRY=7d
 
-### System Overview
-
-The application follows a clean, layered architecture:
-
-```
-Frontend (React) ←→ Express Server ←→ Socket.IO ←→ In-Memory Store
+# Server
+NODE_ENV=production
+PORT=3000
+CORS_ORIGIN=https://yourdomain.com
 ```
 
-For complete architecture details, see [ARCHITECTURE.md](ARCHITECTURE.md).
-
-### Key Features
-
-- **Service-Oriented Architecture** - Encapsulated business logic
-- **Event-Driven Design** - Real-time updates via Socket.IO
-- **Custom Hooks Pattern** - Reusable React logic
-- **Middleware Pipeline** - Clean request processing
-- **Type-Safe** - Full TypeScript strict mode
-- **Well-Tested** - 80%+ coverage with vitest
-
----
+For detailed deployment instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Security
 
-### Implemented Security Features
+- ✅ JWT-based authentication with token expiration
+- ✅ Passwords hashed with argon2id
+- ✅ XSS protection via input sanitization
+- ✅ CORS enabled with origin validation
+- ✅ SQL injection prevention via Prisma ORM
+- ✅ Rate limiting ready (configurable)
+- ✅ HTTPS support (reverse proxy recommended)
 
-✓ **JWT Authentication**  
-✓ **Input Validation & Sanitization**  
-✓ **XSS Prevention**  
-✓ **CORS Protection**  
-✓ **Rate Limiting**  
-✓ **Secure Headers (Helmet.js)**  
-✓ **Type-Safe Code**
+## Performance
 
----
+- Multi-stage Docker builds for optimized images
+- Database connection pooling via Prisma
+- Client-side caching strategies
+- WebSocket connection optimization
+- Code splitting with Vite
 
-## Environment Variables
-
-See `.env.example` for all options:
-
-```env
-NODE_ENV=development
-PORT=3000
-JWT_SECRET=your_secret_key_here
-CORS_ORIGIN=http://localhost:5173
-VITE_API_URL=http://localhost:3000
-VITE_SOCKET_URL=http://localhost:3000
-LOG_LEVEL=debug
-```
-
----
-
-## Docker
-
-### Development
+## Testing
 
 ```bash
-docker-compose up --build
+# Run all tests
+npm run test:all
+
+# Run tests in watch mode
+npm run test:watch
+npm run test:backend:watch
+
+# Generate coverage report
+npm run test:coverage
+npm run test:backend:coverage
 ```
 
-### Production
+Tests are located in:
+- Frontend: `src/__tests__/`
+- Backend: `backend/src/__tests__/`
 
-```bash
-docker build -t chat-socketio:latest .
-docker run -p 3000:3000 -e JWT_SECRET=your_secret chat-socketio:latest
-```
+## Troubleshooting
 
----
+For common issues and solutions, see [TROUBLESHOOTING.md](TROUBLESHOOTING.md).
+
+Common issues:
+- Backend won't start: Check port 3000 and database connection
+- Socket.IO connection fails: Verify JWT token and CORS settings
+- Database errors: Ensure PostgreSQL is running and migrations are applied
 
 ## Contributing
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Write tests for new features
-4. Commit changes (`git commit -m 'feat: add amazing feature'`)
-5. Push to branch (`git push origin feature/amazing-feature`)
-6. Open a Pull Request
+Please see [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md) for guidelines.
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for detailed guidelines.
-
----
-
-## Roadmap
-
-- [x] Core chat functionality
-- [x] Real-time messaging
-- [x] Docker support
-- [x] Comprehensive testing
-- [ ] User authentication (persistent accounts)
-- [ ] Database integration
-- [ ] Direct messaging
-- [ ] Message reactions
-- [ ] File upload
-
-See [UPGRADE_PLAN.md](UPGRADE_PLAN.md) for the full roadmap.
-
----
+### Commit Format
+Follow [Conventional Commits](https://www.conventionalcommits.org/):
+- `feat:` new feature
+- `fix:` bug fix
+- `docs:` documentation
+- `test:` tests
+- `chore:` dependencies, config
 
 ## License
 
-This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
+MIT License - See LICENSE file for details
+
+## Support
+
+For issues, please open a GitHub issue with:
+- Clear description
+- Steps to reproduce
+- Expected vs actual behavior
+- Environment details (Node version, OS, etc.)
+
+## Roadmap
+
+- [ ] End-to-end encryption
+- [ ] File upload support
+- [ ] Voice/video calls
+- [ ] Message reactions
+- [ ] Advanced search
+- [ ] User roles & permissions
+- [ ] Database replication
+- [ ] API rate limiting
+- [ ] Message threading
+- [ ] Custom emojis
 
 ---
 
-## Questions?
-
-- 📧 Email: your.email@example.com
-- 💼 LinkedIn: [Your Profile](https://linkedin.com/in/yourprofile)
-- 🐦 Twitter: [@yourusername](https://twitter.com/yourusername)
-
----
-
-<div align="center">
-
-**Made with ❤️ for the community**
-
-**⭐ Give us a star if you find this useful!**
-
-[⬆ Back to top](#chat_socketio---real-time-chat-application)
-
-</div>
+**Built with ❤️ using modern web technologies**
