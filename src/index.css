@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+:root {
+  background-color: rgb(10, 12, 20);
+  color: rgb(218, 214, 214);
+}

@@ -1,0 +1,14 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@backend/*": ["./*"],
+      "@src/*": ["../src/*"],
+      "@shared/*": ["../src/types/*"]
+    },
+    "outDir": "../dist/backend"
+  },
+  "include": ["**/*"],
+  "exclude": ["node_modules"]
+}
