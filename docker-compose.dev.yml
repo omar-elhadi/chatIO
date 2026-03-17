@@ -1,29 +1,48 @@
-version: "3.8"
-
+version: '3.8'
 services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+      - "5173:5173"
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/chat_socketio_dev
+      JWT_SECRET: dev-secret-key
+      NODE_ENV: development
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - chat_network
+
   postgres:
     image: postgres:16-alpine
     container_name: chat_db
     environment:
-      POSTGRES_USER: chatuser
-      POSTGRES_PASSWORD: chatpass
-      POSTGRES_DB: chat_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: chat_socketio_dev
     ports:
       - "5433:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - postgres_dev_data:/var/lib/postgresql/data
     networks:
-      - chat-network
+      - chat_network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U chatuser -d chat_db"]
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
       timeout: 5s
       retries: 5
 
 volumes:
-  postgres_data:
+  postgres_dev_data:
     driver: local
 
 networks:
-  chat-network:
+  chat_network:
     driver: bridge

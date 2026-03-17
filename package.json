@@ -8,6 +8,7 @@
     "server:build": "tsc -p tsconfig.server.json",
     "server:prod": "node dist/backend/server.js",
     "dev": "vite",
+    "dev:all": "npm run server:dev & npm run dev",
     "build": "tsc && vite build",
     "lint": "eslint . --ext .ts,.tsx",
     "preview": "vite preview",
@@ -23,7 +24,15 @@
     "db:logs": "docker compose -f docker-compose.dev.yml logs -f postgres",
     "db:seed": "tsx prisma/seed.ts",
     "db:reset": "prisma migrate reset",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "docker:build": "docker build -t chat-socketio:latest .",
+    "docker:build:dev": "docker build -t chat-socketio:dev -f Dockerfile.dev .",
+    "docker:up": "docker-compose up -d",
+    "docker:down": "docker-compose down",
+    "docker:dev": "docker-compose -f docker-compose.dev.yml up",
+    "docker:dev:down": "docker-compose -f docker-compose.dev.yml down",
+    "docker:logs": "docker-compose logs -f app",
+    "docker:ps": "docker ps"
   },
   "dependencies": {
     "@prisma/client": "^7.5.0",
