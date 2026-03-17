@@ -1,0 +1,53 @@
+name: Deploy to Staging
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Install dependencies
+        run: npm ci
+      
+      - name: Build application
+        run: |
+          npm run server:build
+          npm run build
+      
+      - name: Generate deployment package
+        run: |
+          tar -czf chat-socketio-${{ github.sha }}.tar.gz \
+            backend/dist \
+            dist \
+            backend/prisma \
+            package*.json \
+            .env.example
+      
+      - name: Upload to artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: deployment-package
+          path: chat-socketio-*.tar.gz
+          retention-days: 30
+      
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: chat-socketio-*.tar.gz
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

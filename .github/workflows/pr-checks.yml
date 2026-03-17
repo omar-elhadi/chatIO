@@ -1,0 +1,65 @@
+name: PR Validation
+
+on:
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      
+      - name: Check commit messages
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const commits = context.payload.pull_request.commits;
+            const { data: prCommits } = await github.rest.pulls.listCommits({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+            });
+            
+            const invalidCommits = prCommits.filter(c => 
+              !c.commit.message.match(/^(feat|fix|docs|style|refactor|test|chore)/)
+            );
+            
+            if (invalidCommits.length > 0) {
+              core.warning('Some commits do not follow conventional commits format');
+            }
+      
+      - name: Check for breaking changes
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const { data: diff } = await github.rest.pulls.get({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              pull_number: context.issue.number,
+            });
+            
+            if (diff.changed_files > 50) {
+              core.warning('Large PR detected (' + diff.changed_files + ' files changed)');
+            }
+      
+      - name: Add PR labels
+        uses: actions/labeler@v4
+        with:
+          repo-token: ${{ secrets.GITHUB_TOKEN }}
+
+  size-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      
+      - name: Check bundle size
+        run: npm run build

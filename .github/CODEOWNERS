@@ -1,0 +1,13 @@
+# Backend
+backend/ @maintainers
+
+# Frontend
+src/ @maintainers
+
+# Docker/DevOps
+Dockerfile* @maintainers
+docker-compose* @maintainers
+.github/workflows/ @maintainers
+
+# Database
+backend/prisma/ @maintainers

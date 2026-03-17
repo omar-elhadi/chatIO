@@ -1,0 +1,9 @@
+{
+  "backend": ["backend/**"],
+  "frontend": ["src/**"],
+  "docker": ["Dockerfile*", "docker-compose*", ".dockerignore"],
+  "database": ["backend/prisma/**"],
+  "ci-cd": [".github/workflows/**"],
+  "docs": ["README.md", "*.md"],
+  "tests": ["**/*.test.ts", "**/tests/**"]
+}
