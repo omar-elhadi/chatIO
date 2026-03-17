@@ -9,7 +9,8 @@
       "@shared/*": ["../src/types/*"]
     },
     "noEmit": false,
-    "sourceMap": true
+    "sourceMap": true,
+    "allowImportingTsExtensions": false
   },
   "include": ["backend/**/*"],
   "exclude": ["node_modules", "dist"]

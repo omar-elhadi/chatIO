@@ -1,0 +1,2 @@
+-- AddColumn lastSeen to User
+ALTER TABLE "User" ADD COLUMN "lastSeen" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP;

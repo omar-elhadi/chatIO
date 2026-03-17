@@ -9,6 +9,7 @@ createRoot(document.getElementById('root')!).render(
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<App />}/>
+        <Route path="/chat/private/:userId" element={<App />}/>
       </Routes>
     </BrowserRouter>
   </StrictMode>,

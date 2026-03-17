@@ -18,6 +18,10 @@ export { MessageList } from './messages/MessageList';
 export { MessageItem } from './messages/MessageItem';
 export { MessageInput } from './messages/MessageInput';
 export { MessageActions } from './messages/MessageActions';
+export { PrivateChatWindow } from './messages/PrivateChatWindow';
+export { PrivateMessageList } from './messages/PrivateMessageList';
+export { PrivateMessageInput } from './messages/PrivateMessageInput';
+export { UserSearchInput } from './messages/UserSearchInput';
 
 // User Components
 export { UserProfile } from './user/UserProfile';

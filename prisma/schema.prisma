@@ -13,6 +13,7 @@ model User {
   username  String  @unique
   avatar    String?
   bio       String?
+  lastSeen  DateTime @default(now())
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
   

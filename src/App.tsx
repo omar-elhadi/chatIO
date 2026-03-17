@@ -1,5 +1,6 @@
 import "./App.css";
 import { useEffect, useState } from "react";
+import { useParams, useNavigate } from "react-router-dom";
 import { useAuth, useSocket, useRoom, useNotifications } from "./hooks";
 import {
   AppLayout,
@@ -12,6 +13,8 @@ import {
   LoadingSpinner,
   CreateRoomForm,
   JoinRoomForm,
+  PrivateChatWindow,
+  UserSearchInput,
 } from "./components";
 
 const LoginView: React.FC<{
@@ -134,10 +137,18 @@ const App: React.FC = () => {
   const { socket, isConnected } = useSocket();
   const { currentRoom, members, fetchRooms } = useRoom();
   const { unreadCount, fetchNotifications } = useNotifications();
+  const { userId: privateUserId } = useParams<{ userId?: string }>();
+  const navigate = useNavigate();
 
   const [showProfileModal, setShowProfileModal] = useState(false);
   const [showCreateRoomModal, setShowCreateRoomModal] = useState(false);
   const [showJoinRoomModal, setShowJoinRoomModal] = useState(false);
+  const [showUserSearchModal, setShowUserSearchModal] = useState(false);
+  const [selectedPrivateUser, setSelectedPrivateUser] = useState<{
+    id: number;
+    username: string;
+    avatar?: string | null;
+  } | null>(null);
 
   // Fetch rooms and notifications on mount
   useEffect(() => {
@@ -154,6 +165,27 @@ const App: React.FC = () => {
     }
   }, [isAuthenticated, socket, isConnected]);
 
+  // Handle private user selection from URL params or modal
+  useEffect(() => {
+    if (privateUserId) {
+      setSelectedPrivateUser({
+        id: Number(privateUserId),
+        username: privateUserId,
+      });
+    }
+  }, [privateUserId]);
+
+  const handleSelectPrivateUser = (userId: number, username: string, avatar?: string | null) => {
+    setSelectedPrivateUser({ id: userId, username, avatar });
+    setShowUserSearchModal(false);
+    navigate(`/chat/private/${userId}`);
+  };
+
+  const handleBackToRooms = () => {
+    setSelectedPrivateUser(null);
+    navigate('/');
+  };
+
   if (authLoading) {
     return (
       <div className="min-h-screen bg-gray-900 flex items-center justify-center">
@@ -164,6 +196,73 @@ const App: React.FC = () => {
 
   if (!isAuthenticated) {
     return <LoginView onLoginSuccess={() => {}} />;
+  }
+
+  // Render private chat if userId param exists
+  if (privateUserId && selectedPrivateUser) {
+    return (
+      <>
+        <AppLayout
+          header={
+            <Header
+              unreadCount={unreadCount}
+              onLogout={logout}
+            />
+          }
+          sidebar={
+            <Sidebar
+              onCreateRoom={() => setShowCreateRoomModal(true)}
+              onJoinRoom={() => setShowJoinRoomModal(true)}
+            />
+          }
+          mainContent={
+            <MainContent>
+              <div className="flex flex-col h-full">
+                <div className="p-4 border-b border-gray-700 flex items-center justify-between">
+                  <button
+                    onClick={handleBackToRooms}
+                    className="text-gray-400 hover:text-white text-sm flex items-center gap-2"
+                  >
+                    ← Back to Rooms
+                  </button>
+                </div>
+                <PrivateChatWindow
+                  recipientId={selectedPrivateUser.id}
+                  recipientUsername={selectedPrivateUser.username}
+                  recipientAvatar={selectedPrivateUser.avatar}
+                />
+              </div>
+            </MainContent>
+          }
+        />
+
+        <Modal
+          isOpen={showCreateRoomModal}
+          title="Create Room"
+          onClose={() => setShowCreateRoomModal(false)}
+        >
+          <CreateRoomForm
+            onSuccess={() => {
+              setShowCreateRoomModal(false);
+            }}
+            onCancel={() => setShowCreateRoomModal(false)}
+          />
+        </Modal>
+
+        <Modal
+          isOpen={showJoinRoomModal}
+          title="Join Room"
+          onClose={() => setShowJoinRoomModal(false)}
+        >
+          <JoinRoomForm
+            onSuccess={() => {
+              setShowJoinRoomModal(false);
+            }}
+            onCancel={() => setShowJoinRoomModal(false)}
+          />
+        </Modal>
+      </>
+    );
   }
 
   return (
@@ -185,8 +284,14 @@ const App: React.FC = () => {
           <MainContent>
             {currentRoom && (
               <>
-                <div className="p-4 border-b border-gray-700">
+                <div className="p-4 border-b border-gray-700 flex items-center justify-between">
                   <RoomHeader roomName={currentRoom.name} memberCount={members.length} />
+                  <button
+                    onClick={() => setShowUserSearchModal(true)}
+                    className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm transition"
+                  >
+                    DM
+                  </button>
                 </div>
                 <ChatArea currentRoomId={currentRoom.id} />
               </>
@@ -267,6 +372,14 @@ const App: React.FC = () => {
           }}
           onCancel={() => setShowJoinRoomModal(false)}
         />
+      </Modal>
+
+      <Modal
+        isOpen={showUserSearchModal}
+        title="Start Direct Message"
+        onClose={() => setShowUserSearchModal(false)}
+      >
+        <UserSearchInput onSelectUser={handleSelectPrivateUser} />
       </Modal>
     </>
   );
