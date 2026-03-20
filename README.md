@@ -241,7 +241,7 @@ npm run docker:build
 docker run -p 3000:3000 \
   -e DATABASE_URL="postgresql://..." \
   -e JWT_SECRET="your_secret" \
-  chat-socketio:latest
+  ChatIO:latest
 ```
 
 ### Environment Variables

@@ -1,6 +1,7 @@
 # Deployment Guide
 
 ## Prerequisites
+
 - Docker & Docker Compose installed
 - Server with Docker support (AWS EC2, DigitalOcean, Heroku, etc.)
 - PostgreSQL backup strategy
@@ -34,21 +35,22 @@ docker-compose up -d --build
 
 ```bash
 # Build image
-docker build -t chat-socketio:1.0.0 .
+docker build -t ChatIO:1.0.0 .
 
 # Run container
 docker run -d \
-  --name chat-socketio \
+  --name ChatIO \
   -p 3000:3000 \
   -e DATABASE_URL="postgresql://..." \
   -e JWT_SECRET="..." \
   -e NODE_ENV=production \
-  chat-socketio:1.0.0
+  ChatIO:1.0.0
 ```
 
 ### 3. Cloud Deployment
 
 #### AWS EC2
+
 ```bash
 # SSH into EC2 instance
 ssh -i key.pem ec2-user@instance-ip
@@ -65,6 +67,7 @@ docker-compose up -d
 ```
 
 #### DigitalOcean Droplet
+
 ```bash
 # SSH into Droplet
 ssh root@droplet_ip
@@ -80,6 +83,7 @@ docker-compose up -d
 ```
 
 #### Heroku
+
 ```bash
 # Install Heroku CLI
 curl https://cli-assets.heroku.com/install.sh | sh
@@ -88,7 +92,7 @@ curl https://cli-assets.heroku.com/install.sh | sh
 heroku login
 
 # Create app
-heroku create chat-socketio
+heroku create ChatIO
 
 # Set environment variables
 heroku config:set DATABASE_URL=postgresql://...
@@ -101,6 +105,7 @@ git push heroku main
 ## Database Management
 
 ### Backup
+
 ```bash
 # Backup PostgreSQL
 docker-compose exec postgres pg_dump -U postgres chat_socketio > backup.sql
@@ -114,6 +119,7 @@ docker-compose exec postgres pg_dump -U postgres chat_socketio | \
 ```
 
 ### Restore Backup
+
 ```bash
 # Restore from local file
 docker-compose exec -T postgres psql -U postgres chat_socketio < backup.sql
@@ -127,6 +133,7 @@ aws s3 cp s3://my-bucket/backups/backup.sql.gz - | gunzip | \
 ```
 
 ### Migrations
+
 ```bash
 # Apply pending migrations
 docker-compose exec app npx prisma migrate deploy
@@ -141,6 +148,7 @@ npx prisma migrate reset
 ## Monitoring & Maintenance
 
 ### Logs
+
 ```bash
 # View real-time logs
 docker-compose logs -f
@@ -159,6 +167,7 @@ docker-compose logs -f --timestamps
 ```
 
 ### Health Checks
+
 ```bash
 # Check service status
 curl http://localhost:3000/api/auth/verify
@@ -174,6 +183,7 @@ docker stats
 ```
 
 ### Container Management
+
 ```bash
 # Restart specific service
 docker-compose restart app
@@ -194,6 +204,7 @@ docker-compose ps
 ## Updates & Patching
 
 ### Update Application
+
 ```bash
 # Pull latest code
 git pull
@@ -212,6 +223,7 @@ docker-compose logs -f app
 ```
 
 ### Security Updates
+
 ```bash
 # Check for vulnerabilities
 npm audit
@@ -236,6 +248,7 @@ docker-compose up -d --build
 ## Performance Optimization
 
 ### Frontend Optimization
+
 - Enable gzip compression
 - Use CDN for static assets
 - Implement browser caching
@@ -243,6 +256,7 @@ docker-compose up -d --build
 - Minification in production
 
 ### Backend Optimization
+
 - Implement database indexes
 - Use connection pooling
 - Enable response caching
@@ -250,6 +264,7 @@ docker-compose up -d --build
 - Monitor API response times
 
 ### Database Optimization
+
 ```sql
 -- Create indexes for common queries
 CREATE INDEX idx_messages_room_id ON messages(room_id);
@@ -261,6 +276,7 @@ VACUUM ANALYZE;
 ```
 
 ### Docker Optimization
+
 - Use multi-stage builds
 - Minimize image size
 - Use Alpine base images
@@ -270,6 +286,7 @@ VACUUM ANALYZE;
 ## Security Hardening
 
 ### HTTPS/TLS Configuration
+
 ```bash
 # Using nginx reverse proxy with SSL
 docker-compose.yml includes nginx service:
@@ -288,6 +305,7 @@ services:
 ```
 
 ### Firewall Configuration
+
 ```bash
 # Allow only necessary ports
 sudo ufw default deny incoming
@@ -299,6 +317,7 @@ sudo ufw enable
 ```
 
 ### Secret Management
+
 ```bash
 # Use environment variables (never commit secrets)
 # Store in:
@@ -313,6 +332,7 @@ sudo ufw enable
 ```
 
 ### Database Security
+
 ```bash
 # Strong password
 DATABASE_URL=postgresql://admin:SecurePassword123!@host:5432/db
@@ -328,6 +348,7 @@ DATABASE_URL=postgresql://admin:SecurePassword123!@host:5432/db
 ```
 
 ### Regular Maintenance
+
 ```bash
 # Daily
 - Monitor application logs
@@ -354,6 +375,7 @@ DATABASE_URL=postgresql://admin:SecurePassword123!@host:5432/db
 ## Disaster Recovery
 
 ### Backup Strategy
+
 ```bash
 # Automated daily backups at 2 AM
 0 2 * * * /scripts/backup-database.sh
@@ -365,6 +387,7 @@ DATABASE_URL=postgresql://admin:SecurePassword123!@host:5432/db
 ```
 
 ### Restore Procedure
+
 ```bash
 # 1. Stop application
 docker-compose down
@@ -383,6 +406,7 @@ curl http://localhost:3000/api/auth/verify
 ```
 
 ### High Availability Setup
+
 ```yaml
 # Load balancing
 frontend:
@@ -401,6 +425,7 @@ primary_db -> replica_db
 ## Troubleshooting Deployment
 
 ### Container won't start
+
 ```bash
 # Check logs
 docker-compose logs app
@@ -413,6 +438,7 @@ docker-compose config | grep -i database
 ```
 
 ### Database connection errors
+
 ```bash
 # Verify database is running
 docker-compose ps
@@ -425,6 +451,7 @@ echo $DATABASE_URL
 ```
 
 ### Port conflicts
+
 ```bash
 # Find process using port
 lsof -i :3000
@@ -438,6 +465,7 @@ kill -9 <PID>
 ## Monitoring Stack
 
 ### Recommended Tools
+
 - **Logs**: ELK Stack (Elasticsearch, Logstash, Kibana)
 - **Metrics**: Prometheus + Grafana
 - **Tracing**: Jaeger
@@ -445,6 +473,7 @@ kill -9 <PID>
 - **Uptime**: UptimeRobot, Pingdom
 
 ### Example Prometheus Setup
+
 ```yaml
 services:
   prometheus:
