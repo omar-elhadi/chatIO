@@ -1,5 +1,5 @@
 {
-  "name": "chat-socketio",
+  "name": "chatio",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -25,8 +25,8 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:reset": "prisma migrate reset",
     "db:studio": "prisma studio",
-    "docker:build": "docker build -t chat-socketio:latest .",
-    "docker:build:dev": "docker build -t chat-socketio:dev -f Dockerfile.dev .",
+    "docker:build": "docker build -t ChatIO:latest .",
+    "docker:build:dev": "docker build -t ChatIO:dev -f Dockerfile.dev .",
     "docker:up": "docker-compose up -d",
     "docker:down": "docker-compose down",
     "docker:dev": "docker-compose -f docker-compose.dev.yml up",
@@ -39,6 +39,7 @@
     "docs:all": "echo 'Documentation available in README.md, DEPLOYMENT.md, TROUBLESHOOTING.md'"
   },
   "dependencies": {
+    "@prisma/adapter-pg": "^7.5.0",
     "@prisma/client": "^7.5.0",
     "@tailwindcss/vite": "^4.1.8",
     "argon2": "^0.44.0",
