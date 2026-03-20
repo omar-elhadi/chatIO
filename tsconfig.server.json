@@ -10,8 +10,10 @@
     },
     "noEmit": false,
     "sourceMap": true,
-    "allowImportingTsExtensions": false
+    "allowImportingTsExtensions": false,
+    "noUnusedLocals": false,
+    "noUnusedParameters": false
   },
   "include": ["backend/**/*"],
-  "exclude": ["node_modules", "dist"]
+  "exclude": ["node_modules", "dist", "backend/__tests__", "backend/tests", "backend/vitest.config.ts"]
 }

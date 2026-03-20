@@ -7,97 +7,97 @@ datasource db {
 }
 
 model User {
-  id        Int     @id @default(autoincrement())
-  email     String  @unique
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
   passwordHash String
-  username  String  @unique
-  avatar    String?
-  bio       String?
-  lastSeen  DateTime @default(now())
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-  
-  ownedRooms Room[]
-  rooms     UserRoom[]
-  messages  Message[]
-  friendshipsTo    Friendship[] @relation("friendsTo")
-  friendshipsFrom  Friendship[] @relation("friendsFrom")
-  privateMessagesSent PrivateMessage[] @relation("from")
+  username     String   @unique
+  avatar       String?
+  bio          String?
+  lastSeen     DateTime @default(now())
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  ownedRooms              Room[]
+  rooms                   UserRoom[]
+  messages                Message[]
+  friendshipsTo           Friendship[]     @relation("friendsTo")
+  friendshipsFrom         Friendship[]     @relation("friendsFrom")
+  privateMessagesSent     PrivateMessage[] @relation("from")
   privateMessagesReceived PrivateMessage[] @relation("to")
-  notifications    Notification[]
+  notifications           Notification[]
 }
 
 model Room {
-  id        Int     @id @default(autoincrement())
-  name      String  @unique
+  id          Int     @id @default(autoincrement())
+  name        String  @unique
   description String?
-  topic     String?
-  image     String?
-  isPrivate Boolean @default(false)
-  ownerId   Int
-  owner     User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  
-  users     UserRoom[]
-  messages  Message[]
-  bannedUsers Int[] @default([])
-  settings  Json @default("{}")
-  
+  topic       String?
+  image       String?
+  isPrivate   Boolean @default(false)
+  ownerId     Int
+  owner       User    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  users       UserRoom[]
+  messages    Message[]
+  bannedUsers Int[]      @default([])
+  settings    Json       @default("{}")
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 }
 
 model UserRoom {
-  id        Int     @id @default(autoincrement())
-  userId    Int
-  roomId    Int
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  room      Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
-  joinedAt  DateTime @default(now())
+  id       Int      @id @default(autoincrement())
+  userId   Int
+  roomId   Int
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room     Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  joinedAt DateTime @default(now())
 
   @@unique([userId, roomId])
 }
 
 model Message {
-  id        Int     @id @default(autoincrement())
-  content   String  @db.Text
-  userId    Int
-  roomId    Int
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  room      Room    @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  id            Int      @id @default(autoincrement())
+  content       String   @db.Text
+  userId        Int
+  roomId        Int
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  room          Room     @relation(fields: [roomId], references: [id], onDelete: Cascade)
   attachmentUrl String?
-  createdAt DateTime @default(now())
+  createdAt     DateTime @default(now())
 }
 
 model PrivateMessage {
-  id        Int     @id @default(autoincrement())
-  content   String  @db.Text
-  fromId    Int
-  toId      Int
-  from      User    @relation("from", fields: [fromId], references: [id], onDelete: Cascade)
-  to        User    @relation("to", fields: [toId], references: [id], onDelete: Cascade)
+  id            Int      @id @default(autoincrement())
+  content       String   @db.Text
+  fromId        Int
+  toId          Int
+  from          User     @relation("from", fields: [fromId], references: [id], onDelete: Cascade)
+  to            User     @relation("to", fields: [toId], references: [id], onDelete: Cascade)
   attachmentUrl String?
-  read      Boolean @default(false)
-  createdAt DateTime @default(now())
+  read          Boolean  @default(false)
+  createdAt     DateTime @default(now())
 }
 
 model Notification {
-  id        Int     @id @default(autoincrement())
+  id        Int      @id @default(autoincrement())
   userId    Int
-  user      User    @relation(fields: [userId], references: [id], onDelete: Cascade)
-  type      String  // "message" | "mention" | "friend_request" | "file_upload" | "room_event"
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String // "message" | "mention" | "friend_request" | "file_upload" | "room_event"
   relatedId Int?
-  read      Boolean @default(false)
+  read      Boolean  @default(false)
   createdAt DateTime @default(now())
 }
 
 model Friendship {
-  id        Int     @id @default(autoincrement())
+  id         Int      @id @default(autoincrement())
   userIdFrom Int
-  userIdTo  Int
-  userFrom  User    @relation("friendsTo", fields: [userIdFrom], references: [id], onDelete: Cascade)
-  userTo    User    @relation("friendsFrom", fields: [userIdTo], references: [id], onDelete: Cascade)
-  status    String  @default("pending") // "pending" | "accepted" | "blocked"
-  createdAt DateTime @default(now())
+  userIdTo   Int
+  userFrom   User     @relation("friendsTo", fields: [userIdFrom], references: [id], onDelete: Cascade)
+  userTo     User     @relation("friendsFrom", fields: [userIdTo], references: [id], onDelete: Cascade)
+  status     String   @default("pending") // "pending" | "accepted" | "blocked"
+  createdAt  DateTime @default(now())
 
   @@unique([userIdFrom, userIdTo])
 }
