@@ -1,6 +1,11 @@
+/* Import global styles with CSS variables and animations */
+@import "./styles/globals.css";
+
+/* Tailwind CSS for utility classes */
 @import "tailwindcss";
 
+/* Additional root styles */
 :root {
-  background-color: rgb(10, 12, 20);
-  color: rgb(218, 214, 214);
+  /* Ensure dark theme is applied */
+  color-scheme: dark;
 }

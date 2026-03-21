@@ -7,6 +7,7 @@
 ---
 
 ## Table of Contents
+
 1. [Design Principles](#design-principles)
 2. [Design System & Branding](#design-system--branding)
 3. [Typography System](#typography-system)
@@ -40,45 +41,51 @@ This design system follows these core principles to ensure consistency and usabi
 ### Color Palette (Dark Discord-Like Theme)
 
 #### Primary Brand Colors
-| Color Name | Hex | RGB | Usage | Notes |
-|-----------|-----|-----|-------|-------|
-| **Primary Accent** | `#7289DA` | 114, 137, 218 | Active states, CTAs, highlights | Discord blue, instantly recognizable |
-| **Secondary Accent** | `#43B581` | 67, 181, 129 | Success, online status | High contrast green |
-| **Warning** | `#FAA61A` | 250, 166, 26 | Away status, warnings | Clear visibility |
-| **Danger** | `#F04747` | 240, 71, 71 | Errors, delete actions, offline | Clear danger indicator |
+
+| Color Name           | Hex       | RGB           | Usage                           | Notes                                |
+| -------------------- | --------- | ------------- | ------------------------------- | ------------------------------------ |
+| **Primary Accent**   | `#7289DA` | 114, 137, 218 | Active states, CTAs, highlights | Discord blue, instantly recognizable |
+| **Secondary Accent** | `#43B581` | 67, 181, 129  | Success, online status          | High contrast green                  |
+| **Warning**          | `#FAA61A` | 250, 166, 26  | Away status, warnings           | Clear visibility                     |
+| **Danger**           | `#F04747` | 240, 71, 71   | Errors, delete actions, offline | Clear danger indicator               |
 
 #### Background Colors
-| Color Name | Hex | RGB | Usage | Notes |
-|-----------|-----|-----|-------|-------|
-| **Primary BG** | `#36393F` | 54, 57, 63 | Main application background | Deep dark gray |
-| **Secondary BG** | `#2C2F33` | 44, 47, 51 | Sidebars, panels | Slightly darker for contrast |
-| **Tertiary BG** | `#23272A` | 35, 39, 42 | Hover states, borders | Deepest dark for depth |
-| **Surface** | `#404249` | 64, 66, 73 | Cards, modals, elevated surfaces | Slight lift for depth |
+
+| Color Name       | Hex       | RGB        | Usage                            | Notes                        |
+| ---------------- | --------- | ---------- | -------------------------------- | ---------------------------- |
+| **Primary BG**   | `#36393F` | 54, 57, 63 | Main application background      | Deep dark gray               |
+| **Secondary BG** | `#2C2F33` | 44, 47, 51 | Sidebars, panels                 | Slightly darker for contrast |
+| **Tertiary BG**  | `#23272A` | 35, 39, 42 | Hover states, borders            | Deepest dark for depth       |
+| **Surface**      | `#404249` | 64, 66, 73 | Cards, modals, elevated surfaces | Slight lift for depth        |
 
 #### Text Colors
-| Color Name | Hex | RGB | Usage | Notes |
-|-----------|-----|-----|-------|-------|
-| **Text Primary** | `#FFFFFF` | 255, 255, 255 | Main text, headers | Strong contrast (WCAG AAA) |
-| **Text Secondary** | `#B9BBBE` | 185, 187, 190 | Secondary text, subtitles | Still WCAG AA compliant |
-| **Text Tertiary** | `#72767D` | 114, 118, 125 | Timestamps, hints, disabled | Lower prominence |
-| **Text Muted** | `#4F545C` | 79, 84, 92 | Extremely low emphasis | Disabled text |
+
+| Color Name         | Hex       | RGB           | Usage                       | Notes                      |
+| ------------------ | --------- | ------------- | --------------------------- | -------------------------- |
+| **Text Primary**   | `#FFFFFF` | 255, 255, 255 | Main text, headers          | Strong contrast (WCAG AAA) |
+| **Text Secondary** | `#B9BBBE` | 185, 187, 190 | Secondary text, subtitles   | Still WCAG AA compliant    |
+| **Text Tertiary**  | `#72767D` | 114, 118, 125 | Timestamps, hints, disabled | Lower prominence           |
+| **Text Muted**     | `#4F545C` | 79, 84, 92    | Extremely low emphasis      | Disabled text              |
 
 #### Status Indicators
-| Status | Color | Hex | Animation |
-|--------|-------|-----|-----------|
-| **Online** | Green | `#43B581` | Solid, pulsing dot on avatar |
-| **Away** | Yellow | `#FAA61A` | Solid with crescent moon overlay |
-| **Offline** | Gray | `#4F545C` | Solid, no animation |
-| **Do Not Disturb** | Red | `#F04747` | Solid with circle slash |
-| **Typing** | Blue | `#7289DA` | Three animated dots |
+
+| Status             | Color  | Hex       | Animation                        |
+| ------------------ | ------ | --------- | -------------------------------- |
+| **Online**         | Green  | `#43B581` | Solid, pulsing dot on avatar     |
+| **Away**           | Yellow | `#FAA61A` | Solid with crescent moon overlay |
+| **Offline**        | Gray   | `#4F545C` | Solid, no animation              |
+| **Do Not Disturb** | Red    | `#F04747` | Solid with circle slash          |
+| **Typing**         | Blue   | `#7289DA` | Three animated dots              |
 
 #### Semantic Colors (Accessibility-Focused)
+
 - **Error**: `#F04747` with `#FFB3B3` background for low-vision users
 - **Success**: `#43B581` with `#D4EDDA` background
 - **Warning**: `#FAA61A` with `#FFF3CD` background
 - **Info**: `#7289DA` with `#D1ECF1` background
 
 **Contrast Ratios** (WCAG 2.1 compliance):
+
 - Primary text on Primary BG: 21:1 (AAA)
 - Secondary text on Secondary BG: 8.2:1 (AAA)
 - All interactive elements: Minimum 4.5:1 (AA Large)
@@ -88,6 +95,7 @@ This design system follows these core principles to ensure consistency and usabi
 ## Typography System
 
 ### Font Stack Strategy
+
 ```
 Headings (H1-H6):
   'Segoe UI', 'Helvetica Neue', -apple-system, BlinkMacSystemFont, sans-serif
@@ -106,26 +114,28 @@ Fallback:
 
 ### Type Scale (Modular Scale 1.125)
 
-| Component | Size | Weight | Line Height | Letter Spacing | Usage |
-|-----------|------|--------|-------------|-----------------|-------|
-| **H1 - Display** | 32px | 700 Bold | 1.2 (38.4px) | -0.5px | Main page titles |
-| **H2 - Large Heading** | 28px | 700 Bold | 1.3 (36.4px) | -0.3px | Section headers |
-| **H3 - Heading** | 24px | 600 Semi-bold | 1.35 (32.4px) | -0.2px | Subsection headers |
-| **H4 - Subheading** | 20px | 600 Semi-bold | 1.4 (28px) | 0px | Component titles |
-| **Body Large** | 16px | 400 Regular | 1.5 (24px) | 0px | Main content |
-| **Body** | 14px | 400 Regular | 1.5 (21px) | 0px | Secondary content |
-| **Body Small** | 12px | 400 Regular | 1.5 (18px) | 0.5px | Labels, timestamps |
-| **Button** | 14px | 500 Medium | 1.4 (19.6px) | 0px | Button text |
-| **Caption** | 11px | 400 Regular | 1.4 (15.4px) | 0.3px | Hints, error messages |
-| **Overline** | 11px | 700 Bold | 1.4 (15.4px) | 1px | Section labels |
+| Component              | Size | Weight        | Line Height   | Letter Spacing | Usage                 |
+| ---------------------- | ---- | ------------- | ------------- | -------------- | --------------------- |
+| **H1 - Display**       | 32px | 700 Bold      | 1.2 (38.4px)  | -0.5px         | Main page titles      |
+| **H2 - Large Heading** | 28px | 700 Bold      | 1.3 (36.4px)  | -0.3px         | Section headers       |
+| **H3 - Heading**       | 24px | 600 Semi-bold | 1.35 (32.4px) | -0.2px         | Subsection headers    |
+| **H4 - Subheading**    | 20px | 600 Semi-bold | 1.4 (28px)    | 0px            | Component titles      |
+| **Body Large**         | 16px | 400 Regular   | 1.5 (24px)    | 0px            | Main content          |
+| **Body**               | 14px | 400 Regular   | 1.5 (21px)    | 0px            | Secondary content     |
+| **Body Small**         | 12px | 400 Regular   | 1.5 (18px)    | 0.5px          | Labels, timestamps    |
+| **Button**             | 14px | 500 Medium    | 1.4 (19.6px)  | 0px            | Button text           |
+| **Caption**            | 11px | 400 Regular   | 1.4 (15.4px)  | 0.3px          | Hints, error messages |
+| **Overline**           | 11px | 700 Bold      | 1.4 (15.4px)  | 1px            | Section labels        |
 
 ### Font Weight Usage
+
 - **700 Bold**: Primary headings, emphasis
 - **600 Semi-bold**: Secondary headings, important labels
 - **500 Medium**: Buttons, navigation
 - **400 Regular**: Body text, default
 
 ### Line Height Ratios
+
 - **1.2**: Display text (tighter for impact)
 - **1.3-1.35**: Headings (structured content)
 - **1.4-1.5**: Body text (readability, minimum WCAG AA)
@@ -136,9 +146,11 @@ Fallback:
 ## Spacing & Grid System
 
 ### Base Unit: 8px
+
 All spacing derives from 8px base unit for consistency and mathematical harmony.
 
 ### Spacing Scale
+
 ```
 2px   = 0.25 units  (micro - borders, small gaps)
 4px   = 0.5 units   (minimal spacing)
@@ -154,17 +166,19 @@ All spacing derives from 8px base unit for consistency and mathematical harmony.
 ```
 
 ### Padding & Margin Usage
-| Component | Padding | Margin | Example |
-|-----------|---------|--------|---------|
-| **Button** | 12px 16px (vertical × horizontal) | 0 | CTA padding |
-| **Input Field** | 12px 16px | 0 | Form control |
-| **Card** | 24px | 16px bottom | Content container |
-| **Modal** | 32px | 0 | Modal content |
-| **Section Spacing** | – | 48px vertical | Page sections |
-| **Grid Gap** | – | 16px | Component grid |
-| **List Item** | 12px 16px | 4px vertical | List items |
+
+| Component           | Padding                           | Margin        | Example           |
+| ------------------- | --------------------------------- | ------------- | ----------------- |
+| **Button**          | 12px 16px (vertical × horizontal) | 0             | CTA padding       |
+| **Input Field**     | 12px 16px                         | 0             | Form control      |
+| **Card**            | 24px                              | 16px bottom   | Content container |
+| **Modal**           | 32px                              | 0             | Modal content     |
+| **Section Spacing** | –                                 | 48px vertical | Page sections     |
+| **Grid Gap**        | –                                 | 16px          | Component grid    |
+| **List Item**       | 12px 16px                         | 4px vertical  | List items        |
 
 ### Responsive Breakpoints
+
 ```
 Mobile:    < 768px   (portrait phones)
 Tablet:    768px - 1024px
@@ -174,6 +188,7 @@ Ultra:     > 1920px
 ```
 
 **Spacing Adjustments by Breakpoint**:
+
 - Mobile: Reduce padding 25%, reduce margins 20%
 - Tablet: Standard spacing
 - Desktop+: Increase margins 20-30% for breathing room
@@ -185,6 +200,7 @@ Ultra:     > 1920px
 ### Form Components
 
 #### Text Input
+
 ```
 Structure:
   Label (Body Small, uppercase, 4px margin-bottom)
@@ -214,13 +230,14 @@ Focus Requirements:
 ```
 
 #### Password Input
+
 ```
 Inherits from Text Input with:
   - Value: Masked by default (●●●●●●)
   - Toggle Button: Eye icon on right (16×16px)
   - Icon Hover: Changes to Eye-off when focused
   - Keyboard: Focus toggles with Space/Enter
-  
+
 Visual Indicator:
   - Strength meter below input (0-4 levels)
     Level 0 (empty):    #4F545C
@@ -231,6 +248,7 @@ Visual Indicator:
 ```
 
 #### Textarea
+
 ```
 Structure: Like Text Input, but:
   Height:        120px default, resizable by height only
@@ -249,6 +267,7 @@ Focus/Validation: Same as Text Input
 ```
 
 #### Checkbox
+
 ```
 Visual:
   Width/Height:      20×20px
@@ -274,6 +293,7 @@ Keyboard:
 ```
 
 #### Radio Button
+
 ```
 Visual:
   Width/Height:      20×20px
@@ -296,6 +316,7 @@ Grouped Radio:
 ```
 
 #### Dropdown/Select
+
 ```
 Component Structure:
   Label (overline style)
@@ -332,6 +353,7 @@ Keyboard Navigation:
 ```
 
 #### Toggle Switch
+
 ```
 Visual Design:
   Container:       48×24px rounded capsule
@@ -360,6 +382,7 @@ Accessibility:
 ### Button Components
 
 #### Primary Button (CTA)
+
 ```
 Visual Design:
   Background:       #7289DA (blue accent)
@@ -396,12 +419,13 @@ Shadow:
 ```
 
 #### Secondary Button
+
 ```
 Inherits from Primary Button with modifications:
   Background:       #2C2F33 (dark gray, not prominent)
   Text Color:       #B9BBBE (secondary text)
   Border:           1px solid #404249
-  
+
 States:
   Default:          Border visible, dark background
   Hover:            Background #404249, text #FFFFFF, border #7289DA
@@ -412,11 +436,12 @@ Use Case: Cancel buttons, back buttons, less important actions
 ```
 
 #### Danger Button
+
 ```
 Inherits from Primary Button with modifications:
   Background:       #F04747 (red)
   Text Color:       #FFFFFF
-  
+
 States:
   Default:          Red background
   Hover:            Background #C91709 (darker red), shadow + danger indicator
@@ -427,6 +452,7 @@ Use Cases: Delete, logout, destructive actions
 ```
 
 #### Icon Button
+
 ```
 Visual Design:
   Background:       Transparent or #2C2F33 (contained variant)
@@ -452,6 +478,7 @@ Spacing:
 ```
 
 #### Loading State (All Buttons)
+
 ```
 Visual:
   - Spinner icon (16×16px) replaces or precedes text
@@ -470,6 +497,7 @@ Example: "Login" → Spinner appears → "Login" text dims
 ### Card & Container Components
 
 #### Card
+
 ```
 Structure:
   Container with content
@@ -501,6 +529,7 @@ Sections:
 ```
 
 #### List Item
+
 ```
 Container:
   Height:          56px (standard)
@@ -529,6 +558,7 @@ Interactive:
 ```
 
 #### Badge
+
 ```
 Inline indicator with:
   Padding:          4px 8px
@@ -551,6 +581,7 @@ Animations:
 ```
 
 #### Notification Toast
+
 ```
 Container:
   Position:         Fixed bottom-right (24px from edges)
@@ -582,6 +613,7 @@ Keyboard:
 ```
 
 #### Skeleton Loader
+
 ```
 Purpose: Placeholder while content loads
 
@@ -617,6 +649,7 @@ Usage:
 #### LOGIN PAGE
 
 **Overall Layout:**
+
 ```
 ┌────────────────────────────────────────────┐
 │  Centered Card (400px max)                 │
@@ -642,31 +675,34 @@ Usage:
 
 **Component Specifications:**
 
-| Element | Specs | Notes |
-|---------|-------|-------|
-| Card Container | 400px width, 24px padding, centered | Background #2C2F33, shadow 0 4px 20px |
-| Logo | 48×48px, centered, 24px margin-bottom | SVG or icon image |
-| Title | H3 (24px bold), #FFFFFF, 8px margin-bottom | "Welcome Back" |
-| Subtitle | 14px Regular, #B9BBBE, 24px margin-bottom | Smaller, secondary text |
-| Email Input | Full width, 12px border, focus blue | Required, email validation |
-| Password Input | Full width, toggle show/hide | Required, min 8 chars |
-| Remember Me | Checkbox + label | Default unchecked |
-| Forgot Password? | Text link, #7289DA, hover underline | Links to reset flow |
-| Login Button | Full width, 12px 24px padding, 40px height | Primary button, loading state |
-| Sign Up Link | Centered text link below button | "No account? Sign up" → /signup |
+| Element          | Specs                                      | Notes                                 |
+| ---------------- | ------------------------------------------ | ------------------------------------- |
+| Card Container   | 400px width, 24px padding, centered        | Background #2C2F33, shadow 0 4px 20px |
+| Logo             | 48×48px, centered, 24px margin-bottom      | SVG or icon image                     |
+| Title            | H3 (24px bold), #FFFFFF, 8px margin-bottom | "Welcome Back"                        |
+| Subtitle         | 14px Regular, #B9BBBE, 24px margin-bottom  | Smaller, secondary text               |
+| Email Input      | Full width, 12px border, focus blue        | Required, email validation            |
+| Password Input   | Full width, toggle show/hide               | Required, min 8 chars                 |
+| Remember Me      | Checkbox + label                           | Default unchecked                     |
+| Forgot Password? | Text link, #7289DA, hover underline        | Links to reset flow                   |
+| Login Button     | Full width, 12px 24px padding, 40px height | Primary button, loading state         |
+| Sign Up Link     | Centered text link below button            | "No account? Sign up" → /signup       |
 
 **States & Interactions:**
 
 ✓ **Default State:**
+
 - All fields empty, button enabled
 - Focus state on first input (email)
 
 ✓ **Loading State:**
+
 - Button shows spinner
 - Fields disabled (opacity 0.5)
 - Cursor not-allowed
 
 ✓ **Error State:**
+
 - Red error message below input (Caption style)
 - Input border turns red (#F04747)
 - Button re-enables for retry
@@ -676,17 +712,20 @@ Usage:
   - "Too many login attempts. Try again in 15 minutes"
 
 ✓ **Success State:**
+
 - Brief success message: "Logging in..."
 - Button spinner continues
 - Auto-redirect to main chat after 1s
 
 ✓ **Validation Feedback:**
+
 - Real-time: Email format validation on blur
 - Real-time: Password length check (min 8) on input
 - On submit: All required fields check
 - Error messages appear inline, not in toast
 
 **Responsive Behavior:**
+
 - Mobile: Card 90vw width (max 100vw - 32px padding)
 - Tablet: 500px width
 - Desktop: 400px width, centered on 1024px+
@@ -696,6 +735,7 @@ Usage:
 #### SIGN UP PAGE
 
 **Layout:**
+
 ```
 ┌────────────────────────────────────────────┐
 │  Centered Card (400px max)                 │
@@ -724,23 +764,24 @@ Usage:
 
 **Component Specifications:**
 
-| Element | Specs | Notes |
-|---------|-------|-------|
-| Card Container | 400px width, 24px padding, centered | Same as login |
-| Title | H3 (24px bold), "Create Account" | |
-| Subtitle | 14px, "Join our community" | |
-| Email Input | Full width, required, format validation | Real-time validation feedback |
-| Username Input | Full width, 3-20 chars, alphanumeric | Show availability check (async) |
-| Username Feedback | Caption below input, #B9BBBE | "Availability checking..." or "✓ Available" |
-| Password Input | Full width, toggle show/hide | Min 8 chars, special chars recommended |
-| Password Strength | Meter bar below input (0-4 levels) | Color range: red → orange → blue → green |
-| Strength Text | Caption, matches meter color | "Weak" → "Fair" → "Good" → "Strong" |
-| Confirm Password | Full width, matches password field | Error if doesn't match: "Passwords don't match" |
-| Terms Checkbox | Required checkbox | Link to terms/privacy in label |
-| Create Account Button | Full width, disabled until valid | Primary button with loading state |
-| Log In Link | Centered text link | "Already have account? Log in" |
+| Element               | Specs                                   | Notes                                           |
+| --------------------- | --------------------------------------- | ----------------------------------------------- |
+| Card Container        | 400px width, 24px padding, centered     | Same as login                                   |
+| Title                 | H3 (24px bold), "Create Account"        |                                                 |
+| Subtitle              | 14px, "Join our community"              |                                                 |
+| Email Input           | Full width, required, format validation | Real-time validation feedback                   |
+| Username Input        | Full width, 3-20 chars, alphanumeric    | Show availability check (async)                 |
+| Username Feedback     | Caption below input, #B9BBBE            | "Availability checking..." or "✓ Available"     |
+| Password Input        | Full width, toggle show/hide            | Min 8 chars, special chars recommended          |
+| Password Strength     | Meter bar below input (0-4 levels)      | Color range: red → orange → blue → green        |
+| Strength Text         | Caption, matches meter color            | "Weak" → "Fair" → "Good" → "Strong"             |
+| Confirm Password      | Full width, matches password field      | Error if doesn't match: "Passwords don't match" |
+| Terms Checkbox        | Required checkbox                       | Link to terms/privacy in label                  |
+| Create Account Button | Full width, disabled until valid        | Primary button with loading state               |
+| Log In Link           | Centered text link                      | "Already have account? Log in"                  |
 
 **Password Strength Logic:**
+
 ```
 Level 0 (Weak):    < 8 chars or no variety
                    color: #F04747, width: 25%
@@ -753,12 +794,14 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 ```
 
 **Validation Rules:**
+
 - Email: Valid email format (regex or HTML5)
 - Username: 3-20 characters, alphanumeric + underscore/dash
 - Password: Minimum 8 characters (recommended 12+)
 - Terms: Must be checked before submit
 
 **States:**
+
 - Real-time validation feedback with green checkmarks (✓) or red errors (✗)
 - Submit button disabled until all fields valid
 - Loading state with spinner on create button
@@ -769,6 +812,7 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 ### Main Chat Interface (3-Column Layout)
 
 **Overall Grid Layout:**
+
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
 │ HEADER: Logo | Search | Notifications | User Menu                   │
@@ -794,6 +838,7 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 #### LEFT SIDEBAR (Rooms Panel)
 
 **Detailed Layout:**
+
 ```
 ┌─────────────────────────────────┐
 │ ┌─────────────┬─────────────────┤
@@ -828,50 +873,56 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 
 **Component Specifications:**
 
-| Section | Specs | Behavior |
-|---------|-------|----------|
-| Header | "ROOMS" title + "+" icon button | Fixed, 56px height |
-| Search | Full width input, 12px padding, placeholder | Real-time room filtering |
-| Room List | Scrollable, 16px margin between items | Shows all rooms user has access to |
-| Room Item | 56px height, card style, 16px padding | Hover: darker bg, show menu (⋮) |
-| Room Name | 16px bold, #FFFFFF | Truncate if long |
-| Room Description | 12px regular, #B9BBBE, 1 line | Truncate with ellipsis |
-| Unread Badge | Right-aligned, circular, 24px height | Shows number (1-99), blue background |
-| Active Indicator | Left border (4px #7289DA) + blue background | Shows currently selected room |
-| Pin Icon | Hover state on room item, pin/unpin toggle | Save room to top |
-| User Profile Card | 56px height, avatar + name + status | Bottom of sidebar, fixed position |
-| User Avatar | 40×40px circle, centered | Shows status indicator (colored dot) |
-| User Status | 11px caption, "Online" + green dot | Updates real-time |
-| Settings Button | Icon button, small, on profile card | Opens user settings menu |
+| Section           | Specs                                       | Behavior                             |
+| ----------------- | ------------------------------------------- | ------------------------------------ |
+| Header            | "ROOMS" title + "+" icon button             | Fixed, 56px height                   |
+| Search            | Full width input, 12px padding, placeholder | Real-time room filtering             |
+| Room List         | Scrollable, 16px margin between items       | Shows all rooms user has access to   |
+| Room Item         | 56px height, card style, 16px padding       | Hover: darker bg, show menu (⋮)      |
+| Room Name         | 16px bold, #FFFFFF                          | Truncate if long                     |
+| Room Description  | 12px regular, #B9BBBE, 1 line               | Truncate with ellipsis               |
+| Unread Badge      | Right-aligned, circular, 24px height        | Shows number (1-99), blue background |
+| Active Indicator  | Left border (4px #7289DA) + blue background | Shows currently selected room        |
+| Pin Icon          | Hover state on room item, pin/unpin toggle  | Save room to top                     |
+| User Profile Card | 56px height, avatar + name + status         | Bottom of sidebar, fixed position    |
+| User Avatar       | 40×40px circle, centered                    | Shows status indicator (colored dot) |
+| User Status       | 11px caption, "Online" + green dot          | Updates real-time                    |
+| Settings Button   | Icon button, small, on profile card         | Opens user settings menu             |
 
 **Interactions:**
 
 ✓ **Normal State:**
+
 - Room list displays all rooms
 - Active room has blue left border + light blue background
 - Unread count badge shows on rooms with new messages
 
 ✓ **Hover State:**
+
 - Room background becomes #2C2F33
 - Pin icon appears (faded)
 - Menu button (⋮) appears on right
 
 ✓ **Click Room:**
+
 - Room becomes active (blue highlight)
 - Main chat area shows room messages
 - Previous unread badge clears
 
 ✓ **Search Rooms:**
+
 - Filters list as user types
 - Shows only matching room names/descriptions
 - "No rooms found" if no matches
 
 ✓ **Create Room:**
+
 - Click "+" button
 - Modal opens (see Modals section)
 - On success: Room appears in list, auto-selected
 
 ✓ **Responsive Behavior:**
+
 - Mobile: Drawer/hamburger menu (collapse/expand)
 - Tablet: Narrow but visible (sidebar squeezed)
 - Desktop: Full width at 25%
@@ -881,6 +932,7 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 #### MAIN CHAT AREA
 
 **Detailed Layout:**
+
 ```
 ┌──────────────────────────────────────────────┐
 │┌─ Header ─────────────────────────────────────┤
@@ -899,9 +951,9 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 ││                                             │
 ││ [Avatar] User456        3:15 PM             │
 ││ "Quick response"                           │
-││ ┌──────────────                           
+││ ┌──────────────
 ││ │ Got it!                                   │
-││ └──────────────                           
+││ └──────────────
 ││                  [💬] [😊] [⋮]             │
 ││                                             │
 ││ [typing indicator...] John is typing        │
@@ -917,15 +969,15 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 
 **Header Component:**
 
-| Element | Specs | Details |
-|---------|-------|---------|
-| Room Name | H4 (20px bold) with # prefix | Left-aligned, #FFFFFF |
-| Room Type Badge | 11px caption, uppercase | "Private" or "Community" |
-| Member Count | 14px regular, #B9BBBE | "X members" format |
-| Search Icon | 24×24px button, transparent | Opens message search |
-| Settings Icon | 24×24px button, transparent | Opens room settings (if owner) |
-| Header Height | 56px fixed | Sticky to top while scrolling |
-| Header Background | #36393F | Subtle separation from messages |
+| Element           | Specs                        | Details                         |
+| ----------------- | ---------------------------- | ------------------------------- |
+| Room Name         | H4 (20px bold) with # prefix | Left-aligned, #FFFFFF           |
+| Room Type Badge   | 11px caption, uppercase      | "Private" or "Community"        |
+| Member Count      | 14px regular, #B9BBBE        | "X members" format              |
+| Search Icon       | 24×24px button, transparent  | Opens message search            |
+| Settings Icon     | 24×24px button, transparent  | Opens room settings (if owner)  |
+| Header Height     | 56px fixed                   | Sticky to top while scrolling   |
+| Header Background | #36393F                      | Subtle separation from messages |
 
 **Message Bubble Component:**
 
@@ -943,46 +995,51 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 └──────────────────────────────────────┘
 ```
 
-| Part | Specs | Notes |
-|------|-------|-------|
-| Avatar | 40×40px circle, left-aligned | Shows user avatar image or initials |
-| Username | 14px bold, #FFFFFF | User's display name |
-| Timestamp | 12px regular, #B9BBBE | "2:30 PM" or "2 hours ago" |
-| Content | 14px regular, #FFFFFF, word-wrap | Max-width 600px, preserve newlines |
-| Bubble BG | #2C2F33 (user's own) or #1D1E22 (others) | Subtle shade difference |
-| Padding | 12px 16px | Comfortable reading space |
-| Border-radius | 8px | Smooth corners |
-| Margin | 8px vertical, 16px horizontal | Space between bubbles |
+| Part          | Specs                                    | Notes                               |
+| ------------- | ---------------------------------------- | ----------------------------------- |
+| Avatar        | 40×40px circle, left-aligned             | Shows user avatar image or initials |
+| Username      | 14px bold, #FFFFFF                       | User's display name                 |
+| Timestamp     | 12px regular, #B9BBBE                    | "2:30 PM" or "2 hours ago"          |
+| Content       | 14px regular, #FFFFFF, word-wrap         | Max-width 600px, preserve newlines  |
+| Bubble BG     | #2C2F33 (user's own) or #1D1E22 (others) | Subtle shade difference             |
+| Padding       | 12px 16px                                | Comfortable reading space           |
+| Border-radius | 8px                                      | Smooth corners                      |
+| Margin        | 8px vertical, 16px horizontal            | Space between bubbles               |
 
 **Message Hover Actions:**
 
-| Action | Icon | Function | Tooltip |
-|--------|------|----------|---------|
-| Reply | 💬 | Open reply composer | "Reply to message" |
-| React | 😊 | Show emoji picker | "Add reaction" |
-| More | ⋮ | Show menu (edit/delete) | "More actions" |
+| Action | Icon | Function                | Tooltip            |
+| ------ | ---- | ----------------------- | ------------------ |
+| Reply  | 💬   | Open reply composer     | "Reply to message" |
+| React  | 😊   | Show emoji picker       | "Add reaction"     |
+| More   | ⋮    | Show menu (edit/delete) | "More actions"     |
 
 **Special Message States:**
 
 ✓ **Edited Message:**
+
 - Show "(edited)" in 11px gray below message
 - On hover, show "Edited at [timestamp]"
 
 ✓ **Deleted Message:**
+
 - Show "[This message was deleted]" in italics, gray text
 - Still show username and timestamp
 
 ✓ **System Message:**
+
 - Centered, no avatar
 - "User123 joined the room" in caption style, gray
 - Background color slightly different
 
 ✓ **Failed/Pending Message:**
+
 - Show spinner icon
 - On failure: Red error notice "Failed to send. Retry?" button
 - Message appears with reduced opacity
 
 ✓ **Own Message Sent:**
+
 - Show checkmark icon after content
 - User sees message immediately (optimistic update)
 - Checkmark changes from hollow to filled when confirmed
@@ -998,27 +1055,28 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 └──────────────────────────────────────────────┘
 ```
 
-| Element | Specs | Behavior |
-|---------|-------|----------|
-| Input Field | Min 40px height, grows to max 200px | Textarea style, auto-expand |
-| Placeholder | "Type a message..." in #72767D | Visible when empty |
-| File Upload | 📎 icon, 24×24px | Click to browse files (max 25MB) |
-| Emoji Picker | 😊 icon, 24×24px | Click to open emoji panel |
-| Send Button | Right-aligned, 🡪 icon or text | Enabled only if text or file |
-| Character Count | Optional, bottom-right corner | "150 / 200" in 11px gray |
-| Typing Indicator | "You are typing..." in gray | Shows while input has focus |
+| Element          | Specs                               | Behavior                         |
+| ---------------- | ----------------------------------- | -------------------------------- |
+| Input Field      | Min 40px height, grows to max 200px | Textarea style, auto-expand      |
+| Placeholder      | "Type a message..." in #72767D      | Visible when empty               |
+| File Upload      | 📎 icon, 24×24px                    | Click to browse files (max 25MB) |
+| Emoji Picker     | 😊 icon, 24×24px                    | Click to open emoji panel        |
+| Send Button      | Right-aligned, 🡪 icon or text       | Enabled only if text or file     |
+| Character Count  | Optional, bottom-right corner       | "150 / 200" in 11px gray         |
+| Typing Indicator | "You are typing..." in gray         | Shows while input has focus      |
 
 **Keyboard Shortcuts:**
 
-| Shortcut | Action | Notes |
-|----------|--------|-------|
-| Enter | Send message | Works if input not empty |
-| Shift+Enter | New line | Add line break in message |
-| ArrowUp (on empty input) | Edit last message | Edit mode activates |
-| Escape | Cancel typing | Clears input, unfocuses |
-| Ctrl/Cmd+Shift+2 | Emoji picker | Alternative to clicking |
+| Shortcut                 | Action            | Notes                     |
+| ------------------------ | ----------------- | ------------------------- |
+| Enter                    | Send message      | Works if input not empty  |
+| Shift+Enter              | New line          | Add line break in message |
+| ArrowUp (on empty input) | Edit last message | Edit mode activates       |
+| Escape                   | Cancel typing     | Clears input, unfocuses   |
+| Ctrl/Cmd+Shift+2         | Emoji picker      | Alternative to clicking   |
 
 **Responsive Behavior:**
+
 - Mobile: Single column, full width input
 - Input grows/shrinks with viewport
 - Hidden settings icon on very small screens (< 400px)
@@ -1029,6 +1087,7 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 #### RIGHT SIDEBAR (Members/Info Panel)
 
 **Detailed Layout:**
+
 ```
 ┌──────────────────────────────┐
 │ [Members] [Info] ← Tab toggle │
@@ -1061,31 +1120,31 @@ Level 3 (Strong):  12+ chars, uppercase + lowercase + symbols
 
 Two tabs: "Members" (default) and "Info"
 
-| Tab | Icon | Count | Content |
-|-----|------|-------|---------|
-| Members | 👥 | Badge shows total | Member list with search |
-| Info | ℹ️ | None | Room information |
+| Tab     | Icon | Count             | Content                 |
+| ------- | ---- | ----------------- | ----------------------- |
+| Members | 👥   | Badge shows total | Member list with search |
+| Info    | ℹ️   | None              | Room information        |
 
 **Members Tab:**
 
-| Element | Specs | Notes |
-|---------|-------|-------|
-| Search Input | Full width, placeholder "Search members..." | Real-time filtering |
-| Member Item | 56px height, card style padding | Similar to room item |
-| Avatar | 32×32px circle, left-aligned | Shows status dot |
-| Username | 14px bold, #FFFFFF | User's display name |
-| Status | 12px caption, #B9BBBE | "Online", "Away", "Offline" |
-| Role Badge | 11px overline, colored background | "Admin", "Moderator", "Member" |
-| Hover Action | Right-aligned icon button (→) | Message or profile |
+| Element      | Specs                                       | Notes                          |
+| ------------ | ------------------------------------------- | ------------------------------ |
+| Search Input | Full width, placeholder "Search members..." | Real-time filtering            |
+| Member Item  | 56px height, card style padding             | Similar to room item           |
+| Avatar       | 32×32px circle, left-aligned                | Shows status dot               |
+| Username     | 14px bold, #FFFFFF                          | User's display name            |
+| Status       | 12px caption, #B9BBBE                       | "Online", "Away", "Offline"    |
+| Role Badge   | 11px overline, colored background           | "Admin", "Moderator", "Member" |
+| Hover Action | Right-aligned icon button (→)               | Message or profile             |
 
 **Status Indicators:**
 
-| Status | Color | Icon | Animation |
-|--------|-------|------|-----------|
-| Online | #43B581 | Green dot | Solid |
-| Away | #FAA61A | Yellow dot | Pulsing |
-| Offline | #4F545C | Gray dot | Static |
-| Do Not Disturb | #F04747 | Red dot | Static with slash |
+| Status         | Color   | Icon       | Animation         |
+| -------------- | ------- | ---------- | ----------------- |
+| Online         | #43B581 | Green dot  | Solid             |
+| Away           | #FAA61A | Yellow dot | Pulsing           |
+| Offline        | #4F545C | Gray dot   | Static            |
+| Do Not Disturb | #F04747 | Red dot    | Static with slash |
 
 **Info Tab:**
 
@@ -1114,18 +1173,19 @@ Two tabs: "Members" (default) and "Info"
 └──────────────────────────────────┘
 ```
 
-| Element | Specs | Details |
-|---------|-------|---------|
-| Room Name | H4 (20px bold) | With # prefix and edit pencil if owner |
-| Description | 14px regular, #FFFFFF | Full room description |
-| Creator | 14px regular, #B9BBBE | "Created by @Username" |
-| Created Date | 14px regular, #B9BBBE | "March 15, 2026" |
-| Member Count | 14px bold, #FFFFFF | Total number of members |
-| Message Count | 14px regular, #B9BBBE | Total messages sent |
-| Settings Button | Primary button, full-width margin 12px 0 | Opens room settings modal |
-| Leave Button | Danger button, full-width | Confirm before leaving |
+| Element         | Specs                                    | Details                                |
+| --------------- | ---------------------------------------- | -------------------------------------- |
+| Room Name       | H4 (20px bold)                           | With # prefix and edit pencil if owner |
+| Description     | 14px regular, #FFFFFF                    | Full room description                  |
+| Creator         | 14px regular, #B9BBBE                    | "Created by @Username"                 |
+| Created Date    | 14px regular, #B9BBBE                    | "March 15, 2026"                       |
+| Member Count    | 14px bold, #FFFFFF                       | Total number of members                |
+| Message Count   | 14px regular, #B9BBBE                    | Total messages sent                    |
+| Settings Button | Primary button, full-width margin 12px 0 | Opens room settings modal              |
+| Leave Button    | Danger button, full-width                | Confirm before leaving                 |
 
 **Responsive Behavior:**
+
 - Mobile (< 768px): Hidden by default, toggle with tab button
 - Tablet: Visible but narrower (18% width)
 - Desktop: Full 25% width
@@ -1135,6 +1195,7 @@ Two tabs: "Members" (default) and "Info"
 ### Profile Page
 
 **Layout:**
+
 ```
 ┌──────────────────────────────────────────────┐
 │ [← Back]              Profile Settings       │
@@ -1174,37 +1235,39 @@ Two tabs: "Members" (default) and "Info"
 
 **Component Specifications:**
 
-| Section | Element | Specs | Behavior |
-|---------|---------|-------|----------|
-| Header | Back button | Secondary button | Returns to previous page |
-| Avatar Area | Display avatar | 80×80px circle | Click to upload new |
-| Avatar Upload | Change button | Icon button with 📷 | Opens file picker |
-| Username | Display name | 20px bold | Click to edit (+ modal) |
-| Status | Online indicator | Green dot + "Online" text | Updates real-time |
-| Status Edit | Edit Status link | 14px link, #7289DA | Opens quick edit |
-| Email | Display email | Read-only, lock icon | Shows verified status |
-| Email Edit | Edit icon | Button on right | Opens change email form |
-| Username Edit | Text input | Editable inline | Shows availability check |
-| Bio | Textarea | 120px height, max 200 chars | Show character count |
-| Theme Toggle | Toggle switch | ON/OFF | Live theme switch |
-| Notifications | Toggle switch | ON/OFF | Enable/disable all |
-| Email Notifications | Toggle switch | ON/OFF | Separate control |
-| Change Password | Button | 16px padding | Opens password form |
-| 2FA | Button | 16px padding | Toggle 2FA setup |
-| Sessions | Button | 16px padding | Shows active sessions |
-| Save Button | Primary button | Full-width, 48px height | Saves all changes |
-| Cancel Button | Secondary button | Full-width | Reverts unsaved changes |
-| Logout Button | Danger button | Full-width, bottom | Requires confirmation |
+| Section             | Element          | Specs                       | Behavior                 |
+| ------------------- | ---------------- | --------------------------- | ------------------------ |
+| Header              | Back button      | Secondary button            | Returns to previous page |
+| Avatar Area         | Display avatar   | 80×80px circle              | Click to upload new      |
+| Avatar Upload       | Change button    | Icon button with 📷         | Opens file picker        |
+| Username            | Display name     | 20px bold                   | Click to edit (+ modal)  |
+| Status              | Online indicator | Green dot + "Online" text   | Updates real-time        |
+| Status Edit         | Edit Status link | 14px link, #7289DA          | Opens quick edit         |
+| Email               | Display email    | Read-only, lock icon        | Shows verified status    |
+| Email Edit          | Edit icon        | Button on right             | Opens change email form  |
+| Username Edit       | Text input       | Editable inline             | Shows availability check |
+| Bio                 | Textarea         | 120px height, max 200 chars | Show character count     |
+| Theme Toggle        | Toggle switch    | ON/OFF                      | Live theme switch        |
+| Notifications       | Toggle switch    | ON/OFF                      | Enable/disable all       |
+| Email Notifications | Toggle switch    | ON/OFF                      | Separate control         |
+| Change Password     | Button           | 16px padding                | Opens password form      |
+| 2FA                 | Button           | 16px padding                | Toggle 2FA setup         |
+| Sessions            | Button           | 16px padding                | Shows active sessions    |
+| Save Button         | Primary button   | Full-width, 48px height     | Saves all changes        |
+| Cancel Button       | Secondary button | Full-width                  | Reverts unsaved changes  |
+| Logout Button       | Danger button    | Full-width, bottom          | Requires confirmation    |
 
 **Edit Forms:**
 
 When user clicks edit, the field becomes an editable input with:
+
 - Validation feedback (real-time)
 - Save/Cancel buttons inline
 - Loading spinner on save
 - Success message on completion
 
 **Responsive:**
+
 - Mobile: Single column, full-width sections
 - Desktop: Two columns for easier scanning
 
@@ -1213,6 +1276,7 @@ When user clicks edit, the field becomes an editable input with:
 ### Settings Page
 
 **Layout:**
+
 ```
 ┌──────────────────────────────────────────────┐
 │ [← Back]              Settings              │
@@ -1237,15 +1301,16 @@ When user clicks edit, the field becomes an editable input with:
 
 **Sidebar Navigation:**
 
-| Item | Icon | Section | Status |
-|------|------|---------|--------|
-| Account | 👤 | Account info, authentication | Active = highlighted |
-| Privacy | 🔒 | Data, visibility, blocking | |
-| Notifications | 🔔 | Email, push, in-app | |
-| Preferences | ⚙️ | Theme, language, accessibility | |
-| About | ℹ️ | App version, changelog, support | |
+| Item          | Icon | Section                         | Status               |
+| ------------- | ---- | ------------------------------- | -------------------- |
+| Account       | 👤   | Account info, authentication    | Active = highlighted |
+| Privacy       | 🔒   | Data, visibility, blocking      |                      |
+| Notifications | 🔔   | Email, push, in-app             |                      |
+| Preferences   | ⚙️   | Theme, language, accessibility  |                      |
+| About         | ℹ️   | App version, changelog, support |                      |
 
 **Keyboard Navigation:**
+
 - Tab: Move between sidebar items
 - Enter/Space: Open section
 - Arrow Down/Up: Navigate between items
@@ -1257,6 +1322,7 @@ When user clicks edit, the field becomes an editable input with:
 #### Create Room Modal
 
 **Layout:**
+
 ```
 ┌────────────────────────────────────┐
 │ [✕]  Create a New Room       [?]  │
@@ -1280,26 +1346,28 @@ When user clicks edit, the field becomes an editable input with:
 └────────────────────────────────────┘
 ```
 
-| Element | Specs | Behavior |
-|---------|-------|----------|
-| Modal Container | 500px width, 24px padding | Centered, shadow 0 4px 20px |
-| Header | 20px bold, close icon right | "Create a New Room" |
-| Room Name Input | Required field, 3-50 chars | Real-time validation |
-| Name Feedback | Caption below, green ✓ or red ✗ | Shows validation status |
-| Description Textarea | Optional, max 150 chars | Show character count |
-| Room Type | Radio button group | "Public" or "Private" |
-| Type Description | 12px gray text | Explain privacy differences |
-| Footer | Sticky bottom, 2 buttons | Cancel + Create |
-| Cancel Button | Secondary button | Close modal |
-| Create Button | Primary button, disabled until valid | Loading spinner on click |
+| Element              | Specs                                | Behavior                    |
+| -------------------- | ------------------------------------ | --------------------------- |
+| Modal Container      | 500px width, 24px padding            | Centered, shadow 0 4px 20px |
+| Header               | 20px bold, close icon right          | "Create a New Room"         |
+| Room Name Input      | Required field, 3-50 chars           | Real-time validation        |
+| Name Feedback        | Caption below, green ✓ or red ✗      | Shows validation status     |
+| Description Textarea | Optional, max 150 chars              | Show character count        |
+| Room Type            | Radio button group                   | "Public" or "Private"       |
+| Type Description     | 12px gray text                       | Explain privacy differences |
+| Footer               | Sticky bottom, 2 buttons             | Cancel + Create             |
+| Cancel Button        | Secondary button                     | Close modal                 |
+| Create Button        | Primary button, disabled until valid | Loading spinner on click    |
 
 **Interactions:**
 
 ✓ **Validation:**
+
 - Room name: live validation (alphanumeric + spaces/hyphens)
 - Description: optional, auto-trims whitespace
 
 ✓ **Success Flow:**
+
 - Show "Creating room..." on button
 - Spinner appears
 - Modal closes on success (1s delay)
@@ -1307,6 +1375,7 @@ When user clicks edit, the field becomes an editable input with:
 - New room appears in sidebar, auto-selected
 
 ✓ **Error Handling:**
+
 - Toast error: "Failed to create room. Try again."
 - Modal stays open
 - Allow retry
@@ -1316,6 +1385,7 @@ When user clicks edit, the field becomes an editable input with:
 #### Join Room Modal
 
 **Layout:**
+
 ```
 ┌────────────────────────────────────┐
 │ [✕]  Available Rooms         [?]  │
@@ -1346,18 +1416,19 @@ When user clicks edit, the field becomes an editable input with:
 └────────────────────────────────────┘
 ```
 
-| Element | Specs | Behavior |
-|---------|-------|----------|
-| Modal | 500px width, max-height 600px | Scrollable list |
-| Search Input | Full-width, placeholder "Search..." | Filters in real-time |
-| Room Card | 80px height, padding 16px | Shows room summary |
-| Room Name | 16px bold, # prefix | Truncate if long |
-| Description | 12px gray, 1 line | Truncate with ellipsis |
-| Member Count | 12px gray | "X members" format |
-| Join Button | Small primary button, right-aligned | Small 12px 16px size |
-| Empty State | Centered text, 14px | "No rooms found" or "No more rooms" |
+| Element      | Specs                               | Behavior                            |
+| ------------ | ----------------------------------- | ----------------------------------- |
+| Modal        | 500px width, max-height 600px       | Scrollable list                     |
+| Search Input | Full-width, placeholder "Search..." | Filters in real-time                |
+| Room Card    | 80px height, padding 16px           | Shows room summary                  |
+| Room Name    | 16px bold, # prefix                 | Truncate if long                    |
+| Description  | 12px gray, 1 line                   | Truncate with ellipsis              |
+| Member Count | 12px gray                           | "X members" format                  |
+| Join Button  | Small primary button, right-aligned | Small 12px 16px size                |
+| Empty State  | Centered text, 14px                 | "No rooms found" or "No more rooms" |
 
 **Interactions:**
+
 - Search filters rooms by name/description
 - Click Join button
 - Show spinner on button
@@ -1370,6 +1441,7 @@ When user clicks edit, the field becomes an editable input with:
 #### User Profile Card (Mini)
 
 **Layout:**
+
 ```
 ┌──────────────────────────────┐
 │ [✕]                          │
@@ -1393,25 +1465,26 @@ When user clicks edit, the field becomes an editable input with:
 └──────────────────────────────┘
 ```
 
-| Element | Specs | Behavior |
-|---------|-------|----------|
-| Modal | 320px width, minimal padding | Clean, focused layout |
-| Avatar | 64×64px circle, centered | High-res image |
-| Username | 18px bold, #FFFFFF | Display name |
-| Handle | 14px gray, @username | Exact handle |
-| Status | 12px gray with dot indicator | Online/Away/Offline |
-| Status Role | 12px gray | "Member", "Moderator", etc. |
-| Custom Status | 14px italic, #B9BBBE | User's about message |
-| Message Button | Small primary button | DM this user |
-| Add Friend Button | Small secondary button | Add if not friend |
-| View Profile Link | Text link | "→" arrow icon |
-| Member Since | 12px gray, bottom | Join date |
+| Element           | Specs                        | Behavior                    |
+| ----------------- | ---------------------------- | --------------------------- |
+| Modal             | 320px width, minimal padding | Clean, focused layout       |
+| Avatar            | 64×64px circle, centered     | High-res image              |
+| Username          | 18px bold, #FFFFFF           | Display name                |
+| Handle            | 14px gray, @username         | Exact handle                |
+| Status            | 12px gray with dot indicator | Online/Away/Offline         |
+| Status Role       | 12px gray                    | "Member", "Moderator", etc. |
+| Custom Status     | 14px italic, #B9BBBE         | User's about message        |
+| Message Button    | Small primary button         | DM this user                |
+| Add Friend Button | Small secondary button       | Add if not friend           |
+| View Profile Link | Text link                    | "→" arrow icon              |
+| Member Since      | 12px gray, bottom            | Join date                   |
 
 ---
 
 ### Error & Success States
 
 #### Error Toast
+
 ```
 ┌─────────────────────────────────┐
 │ ✗ Failed to send message         │
@@ -1421,6 +1494,7 @@ When user clicks edit, the field becomes an editable input with:
 ```
 
 **Specs:**
+
 - Background: #F04747
 - Text: #FFFFFF
 - Icon: White X
@@ -1429,6 +1503,7 @@ When user clicks edit, the field becomes an editable input with:
 - Animation: Slide up 300ms ease-out
 
 #### Success Toast
+
 ```
 ┌─────────────────────────────────┐
 │ ✓ Message sent                   │
@@ -1437,6 +1512,7 @@ When user clicks edit, the field becomes an editable input with:
 ```
 
 **Specs:**
+
 - Background: #43B581
 - Text: #FFFFFF
 - Icon: White checkmark
@@ -1444,6 +1520,7 @@ When user clicks edit, the field becomes an editable input with:
 - Animation: Slide up 300ms ease-out
 
 #### Warning Toast
+
 ```
 ┌─────────────────────────────────┐
 │ ⚠ You've been inactive for 5 min │
@@ -1586,16 +1663,19 @@ When user clicks edit, the field becomes an editable input with:
 ### Mobile Layout (< 768px)
 
 **Header:**
+
 ```
 ┌───────────────────────────┐
 │ [☰] Logo    [🔔] [👤]    │
 └───────────────────────────┘
 ```
+
 - Hamburger menu (☰) opens sidebar drawer
 - Logo centered (no space waste)
 - Notifications and user menu icons only (no text)
 
 **Content Area:**
+
 ```
 ┌───────────────────────────┐
 │        Chat Area (100%)    │
@@ -1608,23 +1688,27 @@ When user clicks edit, the field becomes an editable input with:
 ```
 
 **Right Sidebar (Members):**
+
 - Hidden by default
 - Accessible via tab toggle button (in header)
 - Slides in from right when opened
 - Modal overlay with close button
 
 **Sidebar Navigation:**
+
 - Hamburger menu opens drawer from left
 - Rooms list appears
 - Swipe left to close or click overlay
 - Touch-friendly: 56px min height per item
 
 **Input Area:**
+
 - Full-width input with larger touch targets
 - Attach button (📎), Emoji button (😊) are large (48px)
 - Send button prominent on right
 
 **Spacing Adjustments:**
+
 - Reduce padding 20-25%
 - Reduce margins between elements
 - Tighter font sizes (12px → 11px for secondary)
@@ -1635,6 +1719,7 @@ When user clicks edit, the field becomes an editable input with:
 ### Tablet Layout (768px - 1024px)
 
 **Three-Column Layout (Compressed):**
+
 ```
 ┌────────┬─────────────────┬──────────┐
 │ Sidebar│   Chat Area     │ Members  │
@@ -1648,12 +1733,14 @@ When user clicks edit, the field becomes an editable input with:
 - All columns available without scrolling (on 1024px+)
 
 **Sidebar:**
+
 - Narrowed: 20% → 180px width
 - Room item text truncated
 - Icons only for long actions
 - Unread badges still visible
 
 **Spacing:**
+
 - Standard spacing applies
 - No adjustment needed
 
@@ -1662,6 +1749,7 @@ When user clicks edit, the field becomes an editable input with:
 ### Desktop Layout (> 1024px)
 
 **Full Three-Column:**
+
 ```
 ┌────────────┬──────────────────┬────────────┐
 │   Rooms    │     Chat Area    │  Members   │
@@ -1678,12 +1766,12 @@ When user clicks edit, the field becomes an editable input with:
 
 ### Breakpoint Behaviors
 
-| Breakpoint | Sidebar | Chat | Right Panel | Input |
-|-----------|---------|------|------------|-------|
-| < 480px | Drawer (hidden) | Full-width | Hidden | Full-width |
-| 480-768px | Drawer (hidden) | Full-width | Tab toggle | Full-width |
-| 768-1024px | Visible (20%) | 60% | Visible (20%) | Full-width |
-| > 1024px | Visible (25%) | 50% | Visible (25%) | Max 600px |
+| Breakpoint | Sidebar         | Chat       | Right Panel   | Input      |
+| ---------- | --------------- | ---------- | ------------- | ---------- |
+| < 480px    | Drawer (hidden) | Full-width | Hidden        | Full-width |
+| 480-768px  | Drawer (hidden) | Full-width | Tab toggle    | Full-width |
+| 768-1024px | Visible (20%)   | 60%        | Visible (20%) | Full-width |
+| > 1024px   | Visible (25%)   | 50%        | Visible (25%) | Max 600px  |
 
 ---
 
@@ -1693,14 +1781,15 @@ When user clicks edit, the field becomes an editable input with:
 
 #### Color Contrast Requirements
 
-| Component | Ratio | Standard |
-|-----------|-------|----------|
-| Text on background | 4.5:1 | AA (Large text 3:1) |
-| UI components | 3:1 | AA minimum |
-| Graphical elements | 3:1 | AA minimum |
-| Interactive elements | 4.5:1 | AA minimum |
+| Component            | Ratio | Standard            |
+| -------------------- | ----- | ------------------- |
+| Text on background   | 4.5:1 | AA (Large text 3:1) |
+| UI components        | 3:1   | AA minimum          |
+| Graphical elements   | 3:1   | AA minimum          |
+| Interactive elements | 4.5:1 | AA minimum          |
 
 **In this design:**
+
 - Primary text (#FFFFFF) on dark bg: 21:1 ✓ AAA
 - Secondary text (#B9BBBE) on dark bg: 8.2:1 ✓ AAA
 - All buttons and interactive elements: 4.5:1+ ✓ AA
@@ -1708,12 +1797,14 @@ When user clicks edit, the field becomes an editable input with:
 #### Keyboard Navigation
 
 **Tab Order (Logical Flow):**
+
 1. Search components
 2. Primary input/control
 3. Buttons (primary → secondary → tertiary)
 4. Links and additional controls
 
 **Keyboard Shortcuts:**
+
 - `Tab` / `Shift+Tab`: Navigate forward/backward
 - `Enter`: Activate button, submit form
 - `Space`: Toggle checkbox, activate button
@@ -1724,6 +1815,7 @@ When user clicks edit, the field becomes an editable input with:
 #### Focus Management
 
 **Visible Focus Indicators:**
+
 ```
 Element:  [Interactive Component]
 Focus:    2px solid #7289DA outline
@@ -1732,6 +1824,7 @@ Focus:    2px solid #7289DA outline
 ```
 
 **Focus Trap (Modals):**
+
 - Tab cycles only within modal
 - Escape closes modal
 - Focus returns to trigger button after close
@@ -1740,20 +1833,21 @@ Focus:    2px solid #7289DA outline
 
 **ARIA Implementations:**
 
-| Element | ARIA Attribute | Value |
-|---------|----------------|-------|
-| Button | `aria-label` | "Send message" |
-| Icon button | `aria-label` | Describe action |
-| Dropdown | `aria-expanded` | true/false |
-| Toggle | `aria-pressed` | true/false |
-| Input error | `aria-invalid` | true |
-| Live region | `aria-live` | "polite" |
-| Status badges | `aria-label` | "5 unread messages" |
-| Modal | `role="dialog"` | Set role |
-| Modal | `aria-modal` | true |
-| Tooltip | `aria-describedby` | Link to tooltip |
+| Element       | ARIA Attribute     | Value               |
+| ------------- | ------------------ | ------------------- |
+| Button        | `aria-label`       | "Send message"      |
+| Icon button   | `aria-label`       | Describe action     |
+| Dropdown      | `aria-expanded`    | true/false          |
+| Toggle        | `aria-pressed`     | true/false          |
+| Input error   | `aria-invalid`     | true                |
+| Live region   | `aria-live`        | "polite"            |
+| Status badges | `aria-label`       | "5 unread messages" |
+| Modal         | `role="dialog"`    | Set role            |
+| Modal         | `aria-modal`       | true                |
+| Tooltip       | `aria-describedby` | Link to tooltip     |
 
 **Text Alternatives:**
+
 - All icons have `aria-label` or visible text
 - Images have `alt` text (or decorative with `alt=""`
 - Charts/graphs have data table alternative
@@ -1761,12 +1855,14 @@ Focus:    2px solid #7289DA outline
 #### Language & Content
 
 **Readability:**
+
 - Sentence case for labels (not title case)
 - Clear, simple language (avoid jargon)
 - Plain English preferred
 - Line length: 50-75 characters for optimal readability
 
 **Form Labels:**
+
 - Always visible (not placeholder-only)
 - Positioned above input (vertical stack)
 - Associated via `<label htmlFor="">` or wrapper
@@ -1774,12 +1870,14 @@ Focus:    2px solid #7289DA outline
 #### Motion & Animation
 
 **Preferences:**
+
 - Respect `prefers-reduced-motion`: `true`
 - Remove animations if user sets this
 - Keep non-essential animations subtle
 - Duration: 200-400ms for UI transitions
 
 **Animation Details:**
+
 - Ease-in-out curves (not linear)
 - No flashing effects (> 2Hz)
 - Avoid parallax scrolling on small screens
@@ -1787,11 +1885,13 @@ Focus:    2px solid #7289DA outline
 #### Touch & Mobile Accessibility
 
 **Touch Target Size:**
+
 - Minimum 44×44px for interactive elements
 - 8px spacing between touch targets
 - Larger buttons on mobile
 
 **Mobile Gestures:**
+
 - Single-tap for primary action
 - Long-press for context menu (optional)
 - Swipe to navigate between sections
@@ -1806,6 +1906,7 @@ Focus:    2px solid #7289DA outline
 #### Component Library (TypeScript/React)
 
 All components should:
+
 1. **Be type-safe** - No `any` types, proper generics
 2. **Support composition** - Flexible prop APIs
 3. **Handle states** - Loading, error, disabled, focus
@@ -1837,21 +1938,23 @@ interface ButtonProps {
 #### Styling Approach
 
 **Use CSS Custom Properties for:**
+
 - Colors (primary, secondary, danger, success, etc.)
 - Spacing scale (8px base)
 - Typography (font families, weights)
 - Z-index stack (modals, toasts, etc.)
 
 **Example CSS Variables:**
+
 ```css
 :root {
   /* Colors */
-  --color-primary-bg: #36393F;
-  --color-accent: #7289DA;
-  --color-success: #43B581;
-  --color-danger: #F04747;
-  --color-text-primary: #FFFFFF;
-  --color-text-secondary: #B9BBBE;
+  --color-primary-bg: #36393f;
+  --color-accent: #7289da;
+  --color-success: #43b581;
+  --color-danger: #f04747;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b9bbbe;
 
   /* Spacing */
   --space-xs: 4px;
@@ -1860,8 +1963,8 @@ interface ButtonProps {
   --space-lg: 24px;
 
   /* Typography */
-  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-code: 'Fira Code', monospace;
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-code: "Fira Code", monospace;
 
   /* Z-index */
   --z-dropdown: 100;
@@ -1873,23 +1976,32 @@ interface ButtonProps {
 #### Responsive Design Approach
 
 **Mobile-First Strategy:**
+
 1. Design for mobile (< 768px) as default
 2. Enhance for tablet (768px+)
 3. Optimize for desktop (1024px+)
 
 **Media Query Pattern:**
+
 ```css
 /* Mobile-first (no query needed for < 768px) */
-.sidebar { display: none; } /* Hidden on mobile */
+.sidebar {
+  display: none;
+} /* Hidden on mobile */
 
 /* Tablet */
 @media (min-width: 768px) {
-  .sidebar { display: block; width: 20%; }
+  .sidebar {
+    display: block;
+    width: 20%;
+  }
 }
 
 /* Desktop */
 @media (min-width: 1024px) {
-  .sidebar { width: 25%; }
+  .sidebar {
+    width: 25%;
+  }
 }
 ```
 
@@ -1939,6 +2051,7 @@ interface ButtonProps {
 - **CSS Transitions** (for simple state changes)
 
 Keep animations subtle:
+
 - Duration: 200-400ms
 - Easing: `ease-in-out`
 - Avoid overly complex animations
@@ -1946,17 +2059,22 @@ Keep animations subtle:
 #### Dark Theme Implementation
 
 **Use CSS variables or theme context:**
+
 ```typescript
 // React Context example
 const darkTheme = {
   colors: {
-    primary: '#7289DA',
-    background: '#36393F',
-    text: '#FFFFFF',
+    primary: "#7289DA",
+    background: "#36393F",
+    text: "#FFFFFF",
     // ... all colors
   },
-  spacing: { /* spacing scale */ },
-  typography: { /* font styles */ },
+  spacing: {
+    /* spacing scale */
+  },
+  typography: {
+    /* font styles */
+  },
 };
 ```
 
@@ -1984,13 +2102,13 @@ const darkTheme = {
 
 #### Error Handling Strategy
 
-| Error Type | Handling | UX |
-|-----------|----------|-----|
-| Network error | Retry banner | Toast: "Connection lost. Retrying..." |
-| API 400 | Show validation errors | Red input borders, error messages |
-| API 401 | Redirect to login | Toast: "Session expired. Logging you out..." |
-| API 403 | Deny action | Toast: "You don't have permission" |
-| API 500 | Generic error | Toast: "Something went wrong. Try again." |
+| Error Type    | Handling               | UX                                           |
+| ------------- | ---------------------- | -------------------------------------------- |
+| Network error | Retry banner           | Toast: "Connection lost. Retrying..."        |
+| API 400       | Show validation errors | Red input borders, error messages            |
+| API 401       | Redirect to login      | Toast: "Session expired. Logging you out..." |
+| API 403       | Deny action            | Toast: "You don't have permission"           |
+| API 500       | Generic error          | Toast: "Something went wrong. Try again."    |
 
 #### Documentation Requirements
 
@@ -2007,6 +2125,7 @@ const darkTheme = {
 Use this checklist to verify implementation completeness:
 
 ### ✓ Verified Components
+
 - [ ] Text inputs (default, focus, error, disabled, filled)
 - [ ] Buttons (primary, secondary, danger, icon, loading states)
 - [ ] Cards and containers with proper spacing
@@ -2023,6 +2142,7 @@ Use this checklist to verify implementation completeness:
 - [ ] Typography applied correctly
 
 ### ✓ Verified Pages
+
 - [ ] Login page (proper form layout, error states)
 - [ ] Sign up page (password strength meter, validation)
 - [ ] Main chat interface (3-column layout on desktop)
@@ -2031,6 +2151,7 @@ Use this checklist to verify implementation completeness:
 - [ ] Responsive layouts (mobile, tablet, desktop)
 
 ### ✓ Verified Interactions
+
 - [ ] Form submission flows
 - [ ] Message sending (optimistic update)
 - [ ] Modal open/close animations
@@ -2041,6 +2162,7 @@ Use this checklist to verify implementation completeness:
 - [ ] Error recovery flows
 
 ### ✓ Verified Accessibility
+
 - [ ] Color contrast 4.5:1 minimum (AA standard)
 - [ ] All interactive elements keyboard accessible
 - [ ] Focus indicators visible on all elements
@@ -2051,6 +2173,7 @@ Use this checklist to verify implementation completeness:
 - [ ] Screen reader tested (NVDA, JAWS, VoiceOver)
 
 ### ✓ Verified Responsiveness
+
 - [ ] Mobile layout (< 768px) stacks vertically
 - [ ] Tablet layout (768-1024px) shows sidebar
 - [ ] Desktop layout (> 1024px) shows all columns
@@ -2060,6 +2183,7 @@ Use this checklist to verify implementation completeness:
 - [ ] Modals fit screen at all breakpoints
 
 ### ✓ Verified Performance
+
 - [ ] Animations smooth (60fps)
 - [ ] No layout shift on load
 - [ ] Images optimized (< 100KB per avatar)
@@ -2072,23 +2196,28 @@ Use this checklist to verify implementation completeness:
 ## Additional Resources
 
 ### Color Accessibility Tools
+
 - [WebAIM Contrast Checker](https://webaim.org/resources/contrastchecker/)
 - [Accessible Colors Generator](https://accessible-colors.com/)
 
 ### Typography Resources
+
 - [Font Pair Generator](https://www.fontpair.co/)
 - [Type Scale Calculator](https://www.modularscale.com/)
 
 ### Responsive Design Tools
+
 - [Responsive Design Checker](https://responsivedesignchecker.com/)
 - [Google Mobile Friendly Test](https://search.google.com/test/mobile-friendly)
 
 ### Accessibility Testing
+
 - [axe DevTools](https://www.deque.com/axe/devtools/)
 - [WAVE Browser Extension](https://wave.webaim.org/extension/)
 - [Lighthouse Audits](https://developers.google.com/web/tools/lighthouse)
 
 ### Component Libraries (Reference)
+
 - [Material-UI](https://material-ui.com/) - Comprehensive design system
 - [Chakra UI](https://chakra-ui.com/) - Accessible React components
 - [RadixUI](https://www.radix-ui.com/) - Headless components
@@ -2097,9 +2226,9 @@ Use this checklist to verify implementation completeness:
 
 ## Version History
 
-| Version | Date | Changes |
-|---------|------|---------|
-| 1.0 | March 21, 2026 | Initial design system release |
+| Version | Date           | Changes                       |
+| ------- | -------------- | ----------------------------- |
+| 1.0     | March 21, 2026 | Initial design system release |
 
 ---
 

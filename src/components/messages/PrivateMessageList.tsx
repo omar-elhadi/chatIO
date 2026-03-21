@@ -1,5 +1,4 @@
-import React, { useRef, useEffect } from 'react';
-import { useSocket } from '../../hooks';
+import React, { useRef, useEffect } from "react";
 
 interface PrivateMessage {
   id: number;
@@ -36,7 +35,7 @@ export const PrivateMessageList: React.FC<PrivateMessageListProps> = ({
   // Auto-scroll to bottom on new messages
   useEffect(() => {
     if (messagesEndRef.current) {
-      messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
+      messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages]);
 
@@ -52,18 +51,17 @@ export const PrivateMessageList: React.FC<PrivateMessageListProps> = ({
 
       {reversedMessages.map((message) => {
         const isOwnMessage = message.fromId === currentUserId;
-        const sender = isOwnMessage ? message.from : message.from;
 
         return (
           <div
             key={message.id}
-            className={`flex gap-2 ${isOwnMessage ? 'justify-end' : 'justify-start'}`}
+            className={`flex gap-2 ${isOwnMessage ? "justify-end" : "justify-start"}`}
           >
             <div
               className={`max-w-xs px-4 py-2 rounded-lg ${
                 isOwnMessage
-                  ? 'bg-blue-600 text-white'
-                  : 'bg-gray-700 text-gray-100'
+                  ? "bg-blue-600 text-white"
+                  : "bg-gray-700 text-gray-100"
               }`}
             >
               {message.attachmentUrl && (
@@ -78,12 +76,12 @@ export const PrivateMessageList: React.FC<PrivateMessageListProps> = ({
               <p className="break-words">{message.content}</p>
               <p
                 className={`text-xs mt-1 ${
-                  isOwnMessage ? 'text-blue-100' : 'text-gray-400'
+                  isOwnMessage ? "text-blue-100" : "text-gray-400"
                 }`}
               >
                 {new Date(message.createdAt).toLocaleTimeString([], {
-                  hour: '2-digit',
-                  minute: '2-digit',
+                  hour: "2-digit",
+                  minute: "2-digit",
                 })}
               </p>
             </div>

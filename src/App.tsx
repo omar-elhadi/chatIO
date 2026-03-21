@@ -58,7 +58,7 @@ const LoginView: React.FC<{
         <h1 className="text-2xl font-bold text-white mb-6 text-center">
           {isRegisterMode ? "Create Account" : "Login"}
         </h1>
-        
+
         <form onSubmit={handleSubmit} className="space-y-4">
           {isRegisterMode && (
             <div>
@@ -175,7 +175,11 @@ const App: React.FC = () => {
     }
   }, [privateUserId]);
 
-  const handleSelectPrivateUser = (userId: number, username: string, avatar?: string | null) => {
+  const handleSelectPrivateUser = (
+    userId: number,
+    username: string,
+    avatar?: string | null,
+  ) => {
     setSelectedPrivateUser({ id: userId, username, avatar });
     setShowUserSearchModal(false);
     navigate(`/chat/private/${userId}`);
@@ -183,13 +187,13 @@ const App: React.FC = () => {
 
   const handleBackToRooms = () => {
     setSelectedPrivateUser(null);
-    navigate('/');
+    navigate("/");
   };
 
   if (authLoading) {
     return (
       <div className="min-h-screen bg-gray-900 flex items-center justify-center">
-        <LoadingSpinner size="large" message="Loading..." />
+        <LoadingSpinner size="lg" message="Loading..." />
       </div>
     );
   }
@@ -203,12 +207,7 @@ const App: React.FC = () => {
     return (
       <>
         <AppLayout
-          header={
-            <Header
-              unreadCount={unreadCount}
-              onLogout={logout}
-            />
-          }
+          header={<Header unreadCount={unreadCount} onLogout={logout} />}
           sidebar={
             <Sidebar
               onCreateRoom={() => setShowCreateRoomModal(true)}
@@ -268,12 +267,7 @@ const App: React.FC = () => {
   return (
     <>
       <AppLayout
-        header={
-          <Header
-            unreadCount={unreadCount}
-            onLogout={logout}
-          />
-        }
+        header={<Header unreadCount={unreadCount} onLogout={logout} />}
         sidebar={
           <Sidebar
             onCreateRoom={() => setShowCreateRoomModal(true)}
@@ -285,7 +279,10 @@ const App: React.FC = () => {
             {currentRoom && (
               <>
                 <div className="p-4 border-b border-gray-700 flex items-center justify-between">
-                  <RoomHeader roomName={currentRoom.name} memberCount={members.length} />
+                  <RoomHeader
+                    roomName={currentRoom.name}
+                    memberCount={members.length}
+                  />
                   <button
                     onClick={() => setShowUserSearchModal(true)}
                     className="px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-md text-sm transition"
@@ -299,7 +296,9 @@ const App: React.FC = () => {
             {!currentRoom && (
               <div className="flex items-center justify-center h-full text-gray-400">
                 <div className="text-center">
-                  <p className="text-lg mb-4">Select a room to start chatting</p>
+                  <p className="text-lg mb-4">
+                    Select a room to start chatting
+                  </p>
                   <button
                     onClick={() => setShowCreateRoomModal(true)}
                     className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md mr-2"

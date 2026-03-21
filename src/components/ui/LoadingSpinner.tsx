@@ -1,26 +1,41 @@
-import React from 'react';
-
-interface LoadingSpinnerProps {
-  size?: 'small' | 'medium' | 'large';
-  message?: string;
-}
+import React from "react";
+import type { LoadingSpinnerProps } from "../../types/components";
+import "./LoadingSpinner.css";
 
 export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
-  size = 'medium',
-  message = 'Loading...',
+  size = "md",
+  fullScreen = false,
+  message,
+  "aria-label": ariaLabel,
 }) => {
   const sizeClasses = {
-    small: 'w-8 h-8',
-    medium: 'w-12 h-12',
-    large: 'w-16 h-16',
+    sm: "spinner--sm",
+    md: "spinner--md",
+    lg: "spinner--lg",
   };
 
-  return (
-    <div className="flex flex-col items-center justify-center gap-4">
+  const containerClass = fullScreen
+    ? "spinner-container--full-screen"
+    : "spinner-container";
+
+  const spinner = (
+    <div className={`spinner-container ${sizeClasses[size]}`}>
       <div
-        className={`${sizeClasses[size]} border-4 border-gray-600 border-t-blue-500 rounded-full animate-spin`}
-      ></div>
-      {message && <p className="text-gray-300">{message}</p>}
+        className="spinner"
+        role="status"
+        aria-label={ariaLabel || "Loading"}
+      >
+        <div className="spinner__ring"></div>
+        <div className="spinner__ring"></div>
+        <div className="spinner__ring"></div>
+      </div>
+      {message && <p className="spinner__message">{message}</p>}
     </div>
   );
+
+  if (fullScreen) {
+    return <div className={containerClass}>{spinner}</div>;
+  }
+
+  return spinner;
 };

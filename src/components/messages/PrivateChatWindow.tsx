@@ -1,8 +1,8 @@
-import React, { useEffect, useState } from 'react';
-import { PrivateMessageList } from './PrivateMessageList';
-import { PrivateMessageInput } from './PrivateMessageInput';
-import { usePrivateMessages, useSocket, useAuth } from '../../hooks';
-import { LoadingSpinner } from '../ui/LoadingSpinner';
+import React, { useEffect, useState } from "react";
+import { PrivateMessageList } from "./PrivateMessageList";
+import { PrivateMessageInput } from "./PrivateMessageInput";
+import { usePrivateMessages, useSocket, useAuth } from "../../hooks";
+import { LoadingSpinner } from "../ui/LoadingSpinner";
 
 interface PrivateChatWindowProps {
   recipientId: number;
@@ -15,7 +15,14 @@ export const PrivateChatWindow: React.FC<PrivateChatWindowProps> = ({
   recipientUsername,
   recipientAvatar,
 }) => {
-  const { messages, sendPrivateMessage, fetchPrivateChat, isLoading, error, addMessage } = usePrivateMessages();
+  const {
+    messages,
+    sendPrivateMessage,
+    fetchPrivateChat,
+    isLoading,
+    error,
+    addMessage,
+  } = usePrivateMessages();
   const { socket, emit } = useSocket();
   const { user } = useAuth();
   const [isSending, setIsSending] = useState(false);
@@ -32,15 +39,19 @@ export const PrivateChatWindow: React.FC<PrivateChatWindowProps> = ({
     if (!socket) return;
 
     const handleNewPrivateMessage = (message: any) => {
-      if (message.data && (message.data.fromId === recipientId || message.data.toId === recipientId)) {
+      if (
+        message.data &&
+        (message.data.fromId === recipientId ||
+          message.data.toId === recipientId)
+      ) {
         addMessage(message.data);
       }
     };
 
-    socket.on('new-private-message', handleNewPrivateMessage);
+    socket.on("new-private-message", handleNewPrivateMessage);
 
     return () => {
-      socket.off('new-private-message', handleNewPrivateMessage);
+      socket.off("new-private-message", handleNewPrivateMessage);
     };
   }, [socket, recipientId, addMessage]);
 
@@ -50,13 +61,13 @@ export const PrivateChatWindow: React.FC<PrivateChatWindowProps> = ({
     try {
       setIsSending(true);
       await sendPrivateMessage(recipientId, content);
-      
+
       // Emit socket event for real-time delivery
       if (socket) {
-        emit('private-message', { recipientId, content });
+        emit("private-message", { recipientId, content });
       }
     } catch (err) {
-      console.error('Failed to send private message:', err);
+      console.error("Failed to send private message:", err);
     } finally {
       setIsSending(false);
     }
@@ -90,7 +101,10 @@ export const PrivateChatWindow: React.FC<PrivateChatWindowProps> = ({
       {/* Messages */}
       <div className="flex-1 overflow-y-auto">
         {user && (
-          <PrivateMessageList messages={messages} currentUserId={user.id} />
+          <PrivateMessageList
+            messages={messages}
+            currentUserId={Number(user.id)}
+          />
         )}
       </div>
 

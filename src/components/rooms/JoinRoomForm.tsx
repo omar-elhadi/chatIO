@@ -1,6 +1,6 @@
-import React from 'react';
-import { useForm, useRoom } from '../../hooks';
-import { LoadingSpinner } from '../ui/LoadingSpinner';
+import React from "react";
+import { useForm, useRoom } from "../../hooks";
+import { LoadingSpinner } from "../ui/LoadingSpinner";
 
 interface JoinRoomFormProps {
   onSuccess: () => void;
@@ -13,27 +13,25 @@ export const JoinRoomForm: React.FC<JoinRoomFormProps> = ({
 }) => {
   const { joinRoom, isLoading, error } = useRoom();
   const { values, errors, handleChange, handleSubmit } = useForm(
-    { roomId: '' },
+    { roomId: "" },
     async (values) => {
       try {
         await joinRoom(values.roomId);
         onSuccess();
       } catch (err) {
-        console.error('Failed to join room:', err);
+        console.error("Failed to join room:", err);
       }
     },
     (values) => {
       const errors: Record<string, string> = {};
-      if (!values.roomId?.trim()) errors.roomId = 'Room ID is required';
+      if (!values.roomId?.trim()) errors.roomId = "Room ID is required";
       return errors;
-    }
+    },
   );
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
-      {error && (
-        <div className="text-red-400 text-sm">{error}</div>
-      )}
+      {error && <div className="text-red-400 text-sm">{error}</div>}
 
       <div>
         <label className="block text-gray-300 text-sm font-medium mb-2">
@@ -42,7 +40,7 @@ export const JoinRoomForm: React.FC<JoinRoomFormProps> = ({
         <input
           type="text"
           name="roomId"
-          value={values.roomId || ''}
+          value={values.roomId || ""}
           onChange={handleChange}
           className="w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500"
           placeholder="Enter room ID to join"
@@ -70,11 +68,11 @@ export const JoinRoomForm: React.FC<JoinRoomFormProps> = ({
         >
           {isLoading ? (
             <>
-              <LoadingSpinner size="small" />
+              <LoadingSpinner size="sm" />
               Joining...
             </>
           ) : (
-            'Join'
+            "Join"
           )}
         </button>
       </div>

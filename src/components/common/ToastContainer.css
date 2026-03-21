@@ -1,0 +1,72 @@
+/**
+ * Toast Container Styles
+ */
+
+.toast-container {
+  position: fixed;
+  z-index: var(--z-toast, 1070);
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+
+  > * {
+    pointer-events: auto;
+  }
+}
+
+.toast-container--top-left {
+  top: 0;
+  left: 0;
+  align-items: flex-start;
+}
+
+.toast-container--top-right {
+  top: 0;
+  right: 0;
+  align-items: flex-end;
+}
+
+.toast-container--bottom-left {
+  bottom: 0;
+  left: 0;
+  align-items: flex-start;
+  flex-direction: column-reverse;
+}
+
+.toast-container--bottom-right {
+  bottom: 0;
+  right: 0;
+  align-items: flex-end;
+  flex-direction: column-reverse;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .toast-container {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+
+    /* Stack from center on mobile */
+    &--top-left,
+    &--top-right {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      align-items: center;
+      min-width: 80vw;
+      max-width: 90vw;
+    }
+
+    &--bottom-left,
+    &--bottom-right {
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      align-items: center;
+      min-width: 80vw;
+      max-width: 90vw;
+    }
+  }
+}

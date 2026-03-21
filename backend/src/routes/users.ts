@@ -13,7 +13,7 @@ const router = express.Router();
  * Middleware to handle validation errors
  */
 const handleValidationErrors = asyncHandler(
-  async (req: Request, res: Response, next) => {
+  async (req: Request, _res: Response, next) => {
     const errors = validationResult(req);
     if (!errors.isEmpty()) {
       const errorMessages = errors
@@ -160,10 +160,7 @@ router.delete(
  */
 router.get(
   "/search",
-  query("q")
-    .trim()
-    .notEmpty()
-    .withMessage("Search query is required"),
+  query("q").trim().notEmpty().withMessage("Search query is required"),
   query("limit")
     .optional()
     .isInt({ min: 1, max: 50 })
@@ -204,7 +201,7 @@ router.get(
       });
 
       res.json({ success: true, data: users });
-    } catch (error) {
+    } catch (_error) {
       throw new AppError(500, "Error searching users");
     }
   }),
