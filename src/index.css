@@ -4,6 +4,7 @@
 /* Component-specific styles */
 @import "./styles/layout.css";
 @import "./styles/header.css";
+@import "./styles/rooms.css";
 
 /* Tailwind CSS for utility classes */
 @import "tailwindcss";
