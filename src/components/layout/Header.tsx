@@ -1,5 +1,5 @@
 import React from "react";
-import { MessageCircleMore, Bell, Menu, X } from "lucide-react";
+import { MessageCircleMore, Bell } from "lucide-react";
 import { UserMenu } from "../user/UserMenu";
 import { useAuth } from "../../hooks";
 import { useRoom } from "../../hooks";
@@ -7,78 +7,64 @@ import { useRoom } from "../../hooks";
 interface HeaderProps {
   unreadCount?: number;
   onLogout?: () => void;
-  onSidebarToggle?: () => void;
-  sidebarOpen?: boolean;
+  onSettingsClick?: () => void;
+  onProfileClick?: () => void;
 }
 
+/**
+ * Header Component
+ * Displays app branding, notifications, and user menu
+ * Using modern dark-blue design system
+ */
 export const Header: React.FC<HeaderProps> = ({
   unreadCount = 0,
   onLogout,
-  onSidebarToggle,
-  sidebarOpen = false,
+  onSettingsClick,
+  onProfileClick,
 }) => {
   const { user } = useAuth();
   const { currentRoom } = useRoom();
 
   return (
-    <header className="bg-gray-800 border-b border-gray-700 h-16 flex items-center px-4 md:px-6 gap-4 z-20">
-      {/* Mobile: Hamburger Menu */}
-      <button
-        onClick={onSidebarToggle}
-        className="md:hidden p-2 hover:bg-gray-700 rounded-md transition flex-shrink-0"
-        aria-label={
-          sidebarOpen ? "Close navigation menu" : "Open navigation menu"
-        }
-        aria-expanded={sidebarOpen}
-        title="Toggle sidebar"
-      >
-        {sidebarOpen ? (
-          <X className="text-gray-300" size={20} />
-        ) : (
-          <Menu className="text-gray-300" size={20} />
-        )}
-      </button>
-
-      {/* Logo & Room Name */}
-      <div className="flex gap-2 items-center min-w-0">
-        <MessageCircleMore className="text-blue-400 flex-shrink-0" size={24} />
-        <h1 className="text-lg md:text-xl font-bold text-white truncate">
+    <div className="app-header-container">
+      {/* Logo & App Name */}
+      <div className="app-header-logo">
+        <MessageCircleMore className="app-header-logo-icon" size={24} />
+        <span className="app-header-logo-text">
           {currentRoom ? `# ${currentRoom.name}` : "Chat"}
-        </h1>
+        </span>
       </div>
 
       {/* Spacer */}
-      <div className="flex-1" />
+      <div className="app-header-spacer" />
 
       {/* Right Section - Notifications & User Menu */}
-      <div className="flex items-center gap-4 md:gap-6">
+      <div className="app-header-right">
         {/* Notification Bell */}
         <button
-          className="relative p-2 hover:bg-gray-700 rounded-md transition flex-shrink-0"
+          className="icon-button"
           aria-label={`Notifications${unreadCount > 0 ? `, ${unreadCount} unread` : ""}`}
           title="Notifications"
         >
-          <Bell size={20} className="text-gray-300" />
+          <Bell size={20} />
           {unreadCount > 0 && (
-            <span className="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full px-1.5 py-0.5 font-medium">
-              {unreadCount}
+            <span className="icon-badge">
+              {unreadCount > 99 ? "99+" : unreadCount}
             </span>
           )}
         </button>
 
         {/* Welcome text - hidden on mobile */}
-        <span className="hidden sm:inline text-gray-300 text-sm">
-          Welcome, {user?.username}
-        </span>
+        <span className="app-header-welcome">Welcome, {user?.username}</span>
 
         {/* User Menu */}
         <UserMenu
           username={user?.username || ""}
-          onProfile={() => {}}
-          onSettings={() => {}}
+          onProfile={onProfileClick || (() => {})}
+          onSettings={onSettingsClick || (() => {})}
           onLogout={onLogout || (() => {})}
         />
       </div>
-    </header>
+    </div>
   );
 };

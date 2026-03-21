@@ -1,6 +1,10 @@
 /* Import global styles with CSS variables and animations */
 @import "./styles/globals.css";
 
+/* Component-specific styles */
+@import "./styles/layout.css";
+@import "./styles/header.css";
+
 /* Tailwind CSS for utility classes */
 @import "tailwindcss";
 

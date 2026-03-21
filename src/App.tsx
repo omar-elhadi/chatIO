@@ -146,7 +146,6 @@ const App: React.FC = () => {
   const [showCreateRoomModal, setShowCreateRoomModal] = useState(false);
   const [showJoinRoomModal, setShowJoinRoomModal] = useState(false);
   const [showUserSearchModal, setShowUserSearchModal] = useState(false);
-  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedPrivateUser, setSelectedPrivateUser] = useState<{
     id: number;
     username: string;
@@ -218,14 +217,7 @@ const App: React.FC = () => {
     return (
       <ToastProvider>
         <AppLayout
-          header={
-            <Header
-              unreadCount={unreadCount}
-              onLogout={logout}
-              onSidebarToggle={() => setSidebarOpen(!sidebarOpen)}
-              sidebarOpen={sidebarOpen}
-            />
-          }
+          header={<Header unreadCount={unreadCount} onLogout={logout} />}
           sidebar={
             <Sidebar
               onCreateRoom={() => setShowCreateRoomModal(true)}
@@ -285,14 +277,7 @@ const App: React.FC = () => {
   return (
     <ToastProvider>
       <AppLayout
-        header={
-          <Header
-            unreadCount={unreadCount}
-            onLogout={logout}
-            onSidebarToggle={() => setSidebarOpen(!sidebarOpen)}
-            sidebarOpen={sidebarOpen}
-          />
-        }
+        header={<Header unreadCount={unreadCount} onLogout={logout} />}
         sidebar={
           <Sidebar
             onCreateRoom={() => setShowCreateRoomModal(true)}
