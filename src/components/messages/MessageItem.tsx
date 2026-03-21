@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
-import { User, Trash2, Edit2 } from 'lucide-react';
-import { useAuth, useMessages } from '../../hooks';
+import React, { useState } from "react";
+import { useAuth } from "../../hooks/useAuth";
+import { useMessages } from "../../hooks/useMessages";
+import { useSocket } from "../../hooks/useSocket";
+import { useToast } from "../common/ToastContext";
 
 interface Message {
   id: string;
@@ -16,120 +18,159 @@ interface MessageItemProps {
   message: Message;
 }
 
-export const MessageItem: React.FC<MessageItemProps> = ({
-  message,
-}) => {
+export const MessageItem: React.FC<MessageItemProps> = ({ message }) => {
   const { user } = useAuth();
-  const { deleteMessage, editMessage } = useMessages();
+  const { editMessage, deleteMessage } = useMessages();
+  const { emit } = useSocket();
+  const toast = useToast();
+
   const [isEditing, setIsEditing] = useState(false);
   const [editContent, setEditContent] = useState(message.content);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const isCurrentUser = user?.id === message.userId;
-
-  const formatTime = (timestamp: string) => {
-    return new Date(timestamp).toLocaleTimeString([], {
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-  };
+  const isOwnMessage = user?.id === message.userId;
+  const isEdited = message.updatedAt && message.updatedAt !== message.createdAt;
 
   const handleEdit = async () => {
-    if (editContent.trim() && editContent !== message.content) {
-      await editMessage(message.id, editContent.trim());
+    if (!editContent.trim()) {
+      toast?.error("Message cannot be empty");
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      // Optimistic update
+      emit("edit-message", {
+        messageId: message.id,
+        content: editContent,
+      });
+
+      // Backend update
+      await editMessage(message.id, editContent);
       setIsEditing(false);
+      toast?.success("Message updated");
+    } catch (error) {
+      toast?.error("Failed to edit message");
+      setEditContent(message.content);
+    } finally {
+      setIsLoading(false);
     }
   };
 
   const handleDelete = async () => {
-    if (confirm('Are you sure you want to delete this message?')) {
+    setIsLoading(true);
+    try {
+      // Optimistic update
+      emit("delete-message", {
+        messageId: message.id,
+      });
+
+      // Backend delete
       await deleteMessage(message.id);
+      setIsDeleting(false);
+      toast?.success("Message deleted");
+    } catch (error) {
+      toast?.error("Failed to delete message");
+    } finally {
+      setIsLoading(false);
     }
-  };
-
-  const getBgColor = () => {
-    if (isCurrentUser) return 'bg-blue-600';
-    return 'bg-gray-600';
-  };
-
-  const getTextColor = () => {
-    if (isCurrentUser) return 'text-blue-400';
-    return 'text-green-400';
-  };
-
-  const getAvatarColor = () => {
-    if (isCurrentUser) return 'bg-blue-500';
-    return 'bg-gray-600';
   };
 
   return (
     <div
-      className={`flex flex-col ${
-        isCurrentUser ? 'items-end' : 'items-start'
-      } py-4 group`}
+      className={`flex gap-3 py-2 px-3 rounded-lg transition-colors ${
+        isOwnMessage
+          ? "bg-blue-100 dark:bg-blue-900/20 ml-auto"
+          : "bg-gray-100 dark:bg-gray-800"
+      }`}
+      style={{ maxWidth: "80%" }}
     >
-      <div
-        className={`flex items-center ${
-          isCurrentUser ? 'flex-row-reverse' : ''
-        } gap-2`}
-      >
-        <div className={`h-8 w-8 rounded-full flex justify-center items-center ${getAvatarColor()}`}>
-          <User className="w-4 h-4" />
+      <div className="flex-1 min-w-0">
+        <div className="flex items-baseline gap-2 mb-1">
+          <span className="font-medium text-sm text-gray-900 dark:text-white">
+            {message.username}
+          </span>
+          <span className="text-xs text-gray-500 dark:text-gray-400">
+            {new Date(message.createdAt).toLocaleTimeString()}
+          </span>
+          {isEdited && (
+            <span className="text-xs text-gray-400 dark:text-gray-500">
+              (edited)
+            </span>
+          )}
         </div>
-        <span className={`font-medium text-sm ${getTextColor()}`}>
-          {message.username}
-        </span>
-        <span className="text-gray-500 text-xs">
-          {formatTime(message.createdAt)}
-        </span>
-      </div>
-      <div
-        className={`text-gray-200 mt-2 mx-2 max-w-fit leading-7 px-3 py-1 rounded-lg ${getBgColor()}`}
-      >
+
         {isEditing ? (
           <div className="flex gap-2">
-            <input
-              type="text"
+            <textarea
               value={editContent}
               onChange={(e) => setEditContent(e.target.value)}
-              className="bg-gray-700 text-white px-2 py-1 rounded text-sm"
-              autoFocus
+              className="flex-1 px-2 py-1 border border-gray-300 rounded text-sm dark:bg-gray-700 dark:border-gray-600 dark:text-white"
+              disabled={isLoading}
             />
-            <button
-              onClick={handleEdit}
-              className="text-green-400 hover:text-green-300 text-xs"
-            >
-              Save
-            </button>
-            <button
-              onClick={() => {
-                setIsEditing(false);
-                setEditContent(message.content);
-              }}
-              className="text-gray-400 hover:text-gray-300 text-xs"
-            >
-              Cancel
-            </button>
+            <div className="flex gap-1">
+              <button
+                onClick={handleEdit}
+                disabled={isLoading}
+                className="px-2 py-1 bg-blue-500 text-white text-xs rounded hover:bg-blue-600 disabled:opacity-50"
+              >
+                {isLoading ? "..." : "Save"}
+              </button>
+              <button
+                onClick={() => {
+                  setIsEditing(false);
+                  setEditContent(message.content);
+                }}
+                disabled={isLoading}
+                className="px-2 py-1 bg-gray-300 text-gray-800 text-xs rounded hover:bg-gray-400 disabled:opacity-50 dark:bg-gray-600 dark:text-white"
+              >
+                Cancel
+              </button>
+            </div>
           </div>
         ) : (
-          <p>{message.content}</p>
+          <p className="text-sm text-gray-800 dark:text-gray-200 break-words">
+            {message.content}
+          </p>
         )}
       </div>
-      {isCurrentUser && !isEditing && (
-        <div className="mt-1 flex gap-2 opacity-0 group-hover:opacity-100 transition">
-          <button
-            onClick={() => setIsEditing(true)}
-            className="text-gray-400 hover:text-blue-400 transition text-xs flex items-center gap-1"
-          >
-            <Edit2 size={12} />
-            Edit
-          </button>
-          <button
-            onClick={handleDelete}
-            className="text-gray-400 hover:text-red-400 transition text-xs flex items-center gap-1"
-          >
-            <Trash2 size={12} />
-            Delete
-          </button>
+
+      {isOwnMessage && !isEditing && (
+        <div className="flex gap-1 flex-shrink-0">
+          {isDeleting ? (
+            <div className="flex gap-1">
+              <button
+                onClick={handleDelete}
+                disabled={isLoading}
+                className="px-2 py-1 bg-red-500 text-white text-xs rounded hover:bg-red-600 disabled:opacity-50"
+              >
+                {isLoading ? "..." : "Confirm"}
+              </button>
+              <button
+                onClick={() => setIsDeleting(false)}
+                disabled={isLoading}
+                className="px-2 py-1 bg-gray-300 text-gray-800 text-xs rounded hover:bg-gray-400 disabled:opacity-50 dark:bg-gray-600 dark:text-white"
+              >
+                Cancel
+              </button>
+            </div>
+          ) : (
+            <>
+              <button
+                onClick={() => setIsEditing(true)}
+                className="text-xs text-blue-500 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
+              >
+                Edit
+              </button>
+              <button
+                onClick={() => setIsDeleting(true)}
+                className="text-xs text-red-500 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300"
+              >
+                Delete
+              </button>
+            </>
+          )}
         </div>
       )}
     </div>

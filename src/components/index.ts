@@ -15,6 +15,7 @@ export { Modal } from "./ui/Modal";
 export { ErrorMessage } from "./ui/ErrorMessage";
 export { ConfirmDialog } from "./ui/ConfirmDialog";
 export { Badge } from "./ui/Badge";
+export { TypingIndicator } from "./ui/TypingIndicator";
 
 /* ============================================================================
    FORM COMPONENTS
