@@ -5,35 +5,40 @@
  */
 
 :root {
-  /* Primary Brand Colors */
-  --color-primary: #7289da;
-  --color-success: #43b581;
-  --color-warning: #faa61a;
-  --color-danger: #f04747;
+  /* Primary Brand Colors - Modern Dark Blue Palette */
+  --color-primary: #2e5db8;
+  --color-primary-hover: #4b7ec4;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-danger: #ef4444;
 
-  /* Background Colors */
-  --color-bg-primary: #36393f;
-  --color-bg-secondary: #2c2f33;
-  --color-bg-tertiary: #23272a;
-  --color-bg-surface: #404249;
+  /* Background Colors - Dark Theme */
+  --color-bg-primary: #0f1419;
+  --color-bg-secondary: #1a1f28;
+  --color-bg-tertiary: #252c38;
+  --color-bg-surface: #1e252f;
 
   /* Text Colors */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #b9bbbe;
-  --color-text-tertiary: #72767d;
-  --color-text-muted: #4f545c;
+  --color-text-primary: #f1f5f9;
+  --color-text-secondary: #94a3b8;
+  --color-text-tertiary: #64748b;
+  --color-text-muted: #475569;
+
+  /* Border Colors */
+  --color-border-default: #2a2f38;
+  --color-border-light: #334155;
 
   /* Status Colors */
-  --color-status-online: #43b581;
-  --color-status-away: #faa61a;
-  --color-status-offline: #4f545c;
-  --color-status-dnd: #f04747;
+  --color-status-online: #10b981;
+  --color-status-away: #f59e0b;
+  --color-status-offline: #64748b;
+  --color-status-dnd: #ef4444;
 
   /* Semantic Backgrounds */
-  --color-error-bg: #ffb3b3;
-  --color-success-bg: #d4edda;
-  --color-warning-bg: #fff3cd;
-  --color-info-bg: #d1ecf1;
+  --color-error-bg: #fee2e2;
+  --color-success-bg: #dcfce7;
+  --color-warning-bg: #fef3c7;
+  --color-info-bg: #dbeafe;
 
   /* Spacing Scale (8px base unit) */
   --spacing-2xs: 2px;

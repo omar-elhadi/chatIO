@@ -51,7 +51,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message }) => {
       setIsEditing(false);
       toast?.success("Message updated");
     } catch (error) {
-      toast?.error("Failed to edit message");
+      toast?.error("Failed to edit message: " + error);
       setEditContent(message.content);
     } finally {
       setIsLoading(false);
@@ -71,7 +71,7 @@ export const MessageItem: React.FC<MessageItemProps> = ({ message }) => {
       setIsDeleting(false);
       toast?.success("Message deleted");
     } catch (error) {
-      toast?.error("Failed to delete message");
+      toast?.error("Failed to delete message: " + error);
     } finally {
       setIsLoading(false);
     }

@@ -5,43 +5,50 @@
 
 export const theme = {
   colors: {
-    // Primary Brand Colors
-    primary: "#7289DA",
-    success: "#43B581",
-    warning: "#FAA61A",
-    danger: "#F04747",
+    // Primary Brand Colors - Modern Dark Blue Palette
+    primary: "#2E5DB8",
+    primaryHover: "#4B7EC4",
+    success: "#10B981",
+    warning: "#F59E0B",
+    danger: "#EF4444",
 
-    // Background Colors
+    // Background Colors - Dark Theme
     background: {
-      primary: "#36393F",
-      secondary: "#2C2F33",
-      tertiary: "#23272A",
-      surface: "#404249",
+      primary: "#0F1419",
+      secondary: "#1A1F28",
+      tertiary: "#252C38",
+      surface: "#1E252F",
     },
 
     // Text Colors
     text: {
-      primary: "#FFFFFF",
-      secondary: "#B9BBBE",
-      tertiary: "#72767D",
-      muted: "#4F545C",
+      primary: "#F1F5F9",
+      secondary: "#94A3B8",
+      tertiary: "#64748B",
+      muted: "#475569",
+    },
+
+    // Border Colors
+    border: {
+      default: "#2A2F38",
+      light: "#334155",
     },
 
     // Status Colors
     status: {
-      online: "#43B581",
-      away: "#FAA61A",
-      offline: "#4F545C",
-      dnd: "#F04747",
-      typing: "#7289DA",
+      online: "#10B981",
+      away: "#F59E0B",
+      offline: "#64748B",
+      dnd: "#EF4444",
+      typing: "#2E5DB8",
     },
 
     // Semantic Backgrounds
     semantic: {
-      errorBg: "#FFB3B3",
-      successBg: "#D4EDDA",
-      warningBg: "#FFF3CD",
-      infoBg: "#D1ECF1",
+      errorBg: "#FEE2E2",
+      successBg: "#DCFCE7",
+      warningBg: "#FEF3C7",
+      infoBg: "#DBEAFE",
     },
   },
 

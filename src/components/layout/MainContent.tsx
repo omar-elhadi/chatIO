@@ -10,7 +10,19 @@ interface MainContentProps {
  */
 export const MainContent: React.FC<MainContentProps> = ({ children }) => {
   return (
-    <main className="flex-1 flex flex-col h-full w-full bg-gray-900 min-w-0 overflow-hidden">
+    <main
+      style={{
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        width: "100%",
+        backgroundColor: "var(--color-bg-primary)",
+        color: "var(--color-text-primary)",
+        minWidth: 0,
+        overflow: "hidden",
+      }}
+    >
       {children}
     </main>
   );

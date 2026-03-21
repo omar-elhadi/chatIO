@@ -195,7 +195,15 @@ const App: React.FC = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center">
+      <div
+        style={{
+          minHeight: "100vh",
+          backgroundColor: "var(--color-bg-primary)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
         <LoadingSpinner size="lg" message="Loading..." />
       </div>
     );

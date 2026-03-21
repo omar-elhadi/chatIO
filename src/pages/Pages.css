@@ -11,7 +11,7 @@
   display: flex;
   height: 100vh;
   width: 100%;
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-primary);
 }
 
 .page--auth {
@@ -21,16 +21,16 @@
 }
 
 .page--chat {
-  background-color: #fff;
+  background-color: var(--color-bg-primary);
 }
 
 .page--profile {
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-primary);
   justify-content: center;
 }
 
 .page--settings {
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-primary);
   justify-content: center;
 }
 
@@ -48,10 +48,11 @@
 }
 
 .auth-card {
-  background: white;
+  background: var(--color-bg-secondary);
   border-radius: 12px;
   padding: 3rem;
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  border: 1px solid var(--color-bg-tertiary);
 }
 
 .auth-header {
@@ -62,13 +63,13 @@
 .auth-title {
   font-size: 2rem;
   font-weight: 700;
-  color: #1a1a1a;
+  color: var(--color-text-primary);
   margin: 0;
 }
 
 .auth-subtitle {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--color-text-secondary);
   margin: 0.5rem 0 0;
 }
 
@@ -76,17 +77,17 @@
   text-align: center;
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-bg-tertiary);
 }
 
 .auth-text {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--color-text-secondary);
   margin: 0;
 }
 
 .auth-link {
-  color: #667eea;
+  color: var(--color-primary);
   background: none;
   border: none;
   cursor: pointer;
@@ -130,13 +131,13 @@
 .password-strength {
   margin-top: 1rem;
   padding: 1rem;
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-secondary);
   border-radius: 8px;
 }
 
 .password-strength__label {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--color-text-secondary);
   margin-bottom: 0.5rem;
   display: block;
 }
@@ -167,8 +168,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background-color: #fff;
-  border-bottom: 1px solid #e0e0e0;
+  background-color: var(--color-bg-secondary);
+  border-bottom: 1px solid var(--color-bg-tertiary);
 }
 
 .chat-header h1 {
@@ -192,7 +193,7 @@
 
 .chat-sidebar {
   width: 280px;
-  border-right: 1px solid #e0e0e0;
+  border-right: 1px solid var(--color-bg-tertiary);
   display: flex;
   flex-direction: column;
   padding: 1rem;
@@ -227,7 +228,7 @@
 .sidebar-empty {
   padding: 2rem 1rem;
   text-align: center;
-  color: #999;
+  color: var(--color-text-tertiary);
 }
 
 .sidebar-empty p {
@@ -238,7 +239,7 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  background-color: #fff;
+  background-color: var(--color-bg-primary);
 }
 
 .chat-empty {
@@ -248,12 +249,12 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  color: #999;
+  color: var(--color-text-tertiary);
 }
 
 .chat-empty h2 {
   margin: 0 0 0.5rem;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .chat-empty p {
@@ -268,11 +269,11 @@
 
 .chat-right-panel {
   width: 320px;
-  border-left: 1px solid #e0e0e0;
+  border-left: 1px solid var(--color-bg-tertiary);
   display: flex;
   flex-direction: column;
   padding: 1rem;
-  background-color: #fafafa;
+  background-color: var(--color-bg-secondary);
 }
 
 .panel-tabs {
@@ -288,19 +289,19 @@
   border: none;
   cursor: pointer;
   font-weight: 600;
-  color: #999;
+  color: var(--color-text-tertiary);
   border-bottom: 2px solid transparent;
   transition: all 0.3s ease;
 }
 
 .panel-tab.active {
-  color: #667eea;
-  border-bottom-color: #667eea;
+  color: var(--color-primary);
+  border-bottom-color: var(--color-primary);
 }
 
 .room-info {
   padding: 1rem;
-  background-color: white;
+  background-color: var(--color-bg-tertiary);
   border-radius: 8px;
 }
 
@@ -312,12 +313,12 @@
 .room-description {
   margin: 0.5rem 0 1rem;
   font-size: 0.875rem;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .room-details {
   font-size: 0.875rem;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .room-details p {
@@ -335,10 +336,11 @@
 }
 
 .profile-card {
-  background: white;
+  background: var(--color-bg-secondary);
   border-radius: 12px;
   padding: 2rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-bg-tertiary);
 }
 
 .profile-loading {
@@ -354,7 +356,7 @@
   align-items: center;
   margin-bottom: 2rem;
   padding-bottom: 1rem;
-  border-bottom: 2px solid #f0f0f0;
+  border-bottom: 2px solid var(--color-bg-tertiary);
 }
 
 .profile-header h1 {
@@ -371,15 +373,15 @@
 }
 
 .profile-error {
-  background-color: #fee;
-  color: #c33;
-  border: 1px solid #fcc;
+  background-color: rgba(240, 71, 71, 0.15);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
 }
 
 .profile-success {
-  background-color: #efe;
-  color: #3c3;
-  border: 1px solid #cfc;
+  background-color: rgba(67, 181, 129, 0.15);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
 }
 
 .profile-content {
@@ -399,7 +401,7 @@
   width: 150px;
   height: 150px;
   border-radius: 50%;
-  background-color: #f0f0f0;
+  background-color: var(--color-bg-tertiary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -407,7 +409,7 @@
   overflow: hidden;
   font-size: 3rem;
   font-weight: 700;
-  color: #999;
+  color: var(--color-text-tertiary);
 }
 
 .profile-avatar img {
@@ -436,13 +438,13 @@
 
 .avatar-upload label {
   cursor: pointer;
-  color: #667eea;
+  color: var(--color-primary);
   font-weight: 600;
 }
 
 .upload-hint {
   font-size: 0.75rem;
-  color: #999;
+  color: var(--color-text-tertiary);
   margin: 0.5rem 0 0;
 }
 
@@ -460,18 +462,18 @@
 .form__field label {
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #333;
+  color: var(--color-text-primary);
 }
 
 .profile-value {
   margin: 0;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .profile-hint {
   margin: 0.25rem 0 0;
   font-size: 0.8rem;
-  color: #999;
+  color: var(--color-text-tertiary);
 }
 
 .status-badge {
@@ -485,40 +487,43 @@
 }
 
 .status-online {
-  background-color: #d4edda;
-  color: #155724;
+  background-color: rgba(67, 181, 129, 0.15);
+  color: var(--color-success);
 }
 
 .status-offline {
-  background-color: #e2e3e5;
-  color: #383d41;
+  background-color: rgba(72, 112, 107, 0.15);
+  color: var(--color-text-secondary);
 }
 
 .status-away {
-  background-color: #fff3cd;
-  color: #856404;
+  background-color: rgba(250, 166, 26, 0.15);
+  color: var(--color-warning);
 }
 
 .form__input,
 .form__textarea {
   padding: 0.75rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-bg-tertiary);
   border-radius: 6px;
   font-family: inherit;
   font-size: 1rem;
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
 }
 
 .form__input:focus,
 .form__textarea:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(114, 137, 218, 0.1);
 }
 
 .form__input:disabled,
 .form__textarea:disabled {
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-secondary);
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .profile-actions {
@@ -534,12 +539,12 @@
 .profile-danger-zone {
   margin-top: 3rem;
   padding-top: 2rem;
-  border-top: 2px solid #f0f0f0;
+  border-top: 2px solid var(--color-bg-tertiary);
 }
 
 .profile-danger-zone h3 {
   margin: 0 0 1rem;
-  color: #c33;
+  color: var(--color-danger);
 }
 
 /* ============================================================================
@@ -556,11 +561,12 @@
 }
 
 .settings-sidebar {
-  background: white;
+  background: var(--color-bg-secondary);
   border-radius: 12px;
   padding: 1.5rem;
   height: fit-content;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-bg-tertiary);
 }
 
 .settings-sidebar h2 {
@@ -581,27 +587,28 @@
   border-left: 3px solid transparent;
   cursor: pointer;
   text-align: left;
-  color: #666;
+  color: var(--color-text-secondary);
   transition: all 0.3s ease;
   font-weight: 500;
 }
 
 .settings-nav-item:hover {
-  background-color: #f5f5f5;
-  color: #333;
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
 }
 
 .settings-nav-item.active {
-  color: #667eea;
-  border-left-color: #667eea;
-  background-color: #f5f5f5;
+  color: var(--color-primary);
+  border-left-color: var(--color-primary);
+  background-color: var(--color-bg-tertiary);
 }
 
 .settings-content {
-  background: white;
+  background: var(--color-bg-secondary);
   border-radius: 12px;
   padding: 2rem;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--color-bg-tertiary);
 }
 
 .settings-error,
@@ -613,15 +620,15 @@
 }
 
 .settings-error {
-  background-color: #fee;
-  color: #c33;
-  border: 1px solid #fcc;
+  background-color: rgba(240, 71, 71, 0.15);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger);
 }
 
 .settings-success {
-  background-color: #efe;
-  color: #3c3;
-  border: 1px solid #cfc;
+  background-color: rgba(67, 181, 129, 0.15);
+  color: var(--color-success);
+  border: 1px solid var(--color-success);
 }
 
 .settings-section h3 {
@@ -631,7 +638,7 @@
 
 .section-description {
   margin: 0 0 1.5rem;
-  color: #666;
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -649,18 +656,18 @@
 .settings-label {
   font-weight: 600;
   margin-bottom: 0.5rem;
-  color: #333;
+  color: var(--color-text-primary);
 }
 
 .settings-value {
   margin: 0;
-  color: #666;
+  color: var(--color-text-secondary);
 }
 
 .settings-description {
   margin: 0.25rem 0 0;
   font-size: 0.8rem;
-  color: #999;
+  color: var(--color-text-tertiary);
 }
 
 .settings-toggle {
@@ -668,7 +675,7 @@
   justify-content: space-between;
   align-items: center;
   padding: 1rem;
-  background-color: #f5f5f5;
+  background-color: var(--color-bg-tertiary);
   border-radius: 8px;
 }
 
@@ -678,17 +685,18 @@
 
 .settings-select {
   padding: 0.75rem;
-  border: 1px solid #ddd;
+  border: 1px solid var(--color-bg-tertiary);
   border-radius: 6px;
   font-family: inherit;
   font-size: 1rem;
-  background-color: white;
+  background-color: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
 }
 
 .settings-select:focus {
   outline: none;
-  border-color: #667eea;
-  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(114, 137, 218, 0.1);
 }
 
 .settings-links {
@@ -698,7 +706,7 @@
 }
 
 .settings-links a {
-  color: #667eea;
+  color: var(--color-primary);
   text-decoration: none;
   font-weight: 600;
 }
@@ -712,7 +720,7 @@
   gap: 1rem;
   margin-top: 2rem;
   padding-top: 2rem;
-  border-top: 1px solid #f0f0f0;
+  border-top: 1px solid var(--color-bg-tertiary);
 }
 
 .settings-actions .btn {
