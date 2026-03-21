@@ -12,10 +12,29 @@ export { Toast, type ToastInternalProps } from "./common/Toast";
 export { ToastProvider, ToastContext, useToast } from "./common/ToastContext";
 export { LoadingSpinner } from "./ui/LoadingSpinner";
 export { Modal } from "./ui/Modal";
-export { ErrorMessage } from "./ui/ErrorMessage";
+export {
+  ErrorMessage,
+  InlineError,
+  FieldError,
+  ConnectionError,
+} from "./ui/ErrorMessage";
 export { ConfirmDialog } from "./ui/ConfirmDialog";
 export { Badge } from "./ui/Badge";
 export { TypingIndicator } from "./ui/TypingIndicator";
+export {
+  SkeletonLoader,
+  RoomListSkeleton,
+  MessageListSkeleton,
+  MemberListSkeleton,
+} from "./ui/SkeletonLoader";
+export {
+  EmptyState,
+  NoRoomsEmptyState,
+  NoMessagesEmptyState,
+  NoMembersEmptyState,
+  NoSearchResultsEmptyState,
+  ErrorEmptyState,
+} from "./ui/EmptyState";
 
 /* ============================================================================
    FORM COMPONENTS

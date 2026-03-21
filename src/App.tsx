@@ -15,7 +15,9 @@ import {
   JoinRoomForm,
   PrivateChatWindow,
   UserSearchInput,
+  ToastProvider,
 } from "./components";
+import { NoRoomsEmptyState } from "./components/ui/EmptyState";
 
 const LoginView: React.FC<{
   onLoginSuccess: () => void;
@@ -144,6 +146,7 @@ const App: React.FC = () => {
   const [showCreateRoomModal, setShowCreateRoomModal] = useState(false);
   const [showJoinRoomModal, setShowJoinRoomModal] = useState(false);
   const [showUserSearchModal, setShowUserSearchModal] = useState(false);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [selectedPrivateUser, setSelectedPrivateUser] = useState<{
     id: number;
     username: string;
@@ -205,9 +208,16 @@ const App: React.FC = () => {
   // Render private chat if userId param exists
   if (privateUserId && selectedPrivateUser) {
     return (
-      <>
+      <ToastProvider>
         <AppLayout
-          header={<Header unreadCount={unreadCount} onLogout={logout} />}
+          header={
+            <Header
+              unreadCount={unreadCount}
+              onLogout={logout}
+              onSidebarToggle={() => setSidebarOpen(!sidebarOpen)}
+              sidebarOpen={sidebarOpen}
+            />
+          }
           sidebar={
             <Sidebar
               onCreateRoom={() => setShowCreateRoomModal(true)}
@@ -260,14 +270,21 @@ const App: React.FC = () => {
             onCancel={() => setShowJoinRoomModal(false)}
           />
         </Modal>
-      </>
+      </ToastProvider>
     );
   }
 
   return (
-    <>
+    <ToastProvider>
       <AppLayout
-        header={<Header unreadCount={unreadCount} onLogout={logout} />}
+        header={
+          <Header
+            unreadCount={unreadCount}
+            onLogout={logout}
+            onSidebarToggle={() => setSidebarOpen(!sidebarOpen)}
+            sidebarOpen={sidebarOpen}
+          />
+        }
         sidebar={
           <Sidebar
             onCreateRoom={() => setShowCreateRoomModal(true)}
@@ -294,25 +311,9 @@ const App: React.FC = () => {
               </>
             )}
             {!currentRoom && (
-              <div className="flex items-center justify-center h-full text-gray-400">
-                <div className="text-center">
-                  <p className="text-lg mb-4">
-                    Select a room to start chatting
-                  </p>
-                  <button
-                    onClick={() => setShowCreateRoomModal(true)}
-                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-md mr-2"
-                  >
-                    Create Room
-                  </button>
-                  <button
-                    onClick={() => setShowJoinRoomModal(true)}
-                    className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-md"
-                  >
-                    Join Room
-                  </button>
-                </div>
-              </div>
+              <NoRoomsEmptyState
+                onCreateRoom={() => setShowCreateRoomModal(true)}
+              />
             )}
           </MainContent>
         }
@@ -380,7 +381,7 @@ const App: React.FC = () => {
       >
         <UserSearchInput onSelectUser={handleSelectPrivateUser} />
       </Modal>
-    </>
+    </ToastProvider>
   );
 };
 
