@@ -1,6 +1,6 @@
-import React from 'react';
-import { RoomItem } from './RoomItem';
-import { useRoom } from '../../hooks';
+import React from "react";
+import { RoomItem } from "./RoomItem";
+import { useRoom } from "../../hooks";
 
 interface Room {
   id: string;
@@ -12,13 +12,10 @@ interface Room {
 
 interface RoomListProps {
   rooms: Room[];
-  activeRoomId: string;
+  activeRoomId?: string;
 }
 
-export const RoomList: React.FC<RoomListProps> = ({
-  rooms,
-  activeRoomId,
-}) => {
+export const RoomList: React.FC<RoomListProps> = ({ rooms, activeRoomId }) => {
   const { selectRoom } = useRoom();
 
   const handleSelectRoom = async (roomId: string) => {

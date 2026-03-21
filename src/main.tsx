@@ -1,16 +1,39 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import  { BrowserRouter, Routes, Route } from 'react-router-dom'
-import './index.css'
-import App from './App.tsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { ToastProvider } from "./components/common/ToastContext";
+import "./index.css";
+import {
+  LoginPage,
+  SignUpPage,
+  ChatPage,
+  ProfilePage,
+  SettingsPage,
+} from "./pages";
 
-createRoot(document.getElementById('root')!).render(
+const root = createRoot(document.getElementById("root")!);
+
+root.render(
   <StrictMode>
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<App />}/>
-        <Route path="/chat/private/:userId" element={<App />}/>
-      </Routes>
+      <ToastProvider>
+        <Routes>
+          {/* Auth Routes */}
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignUpPage />} />
+
+          {/* Chat Routes */}
+          <Route path="/chat" element={<ChatPage />} />
+          <Route path="/chat/private/:userId" element={<ChatPage />} />
+
+          {/* User Routes */}
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/settings" element={<SettingsPage />} />
+
+          {/* Default redirect to login */}
+          <Route path="/" element={<LoginPage />} />
+        </Routes>
+      </ToastProvider>
     </BrowserRouter>
   </StrictMode>,
-)
+);

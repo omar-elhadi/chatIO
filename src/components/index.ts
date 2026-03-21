@@ -54,6 +54,13 @@ export { PrivateMessageInput } from "./messages/PrivateMessageInput";
 export { UserSearchInput } from "./messages/UserSearchInput";
 
 /* ============================================================================
+   MODAL COMPONENTS
+   =========================================================================== */
+export { CreateRoomModal } from "./modals/CreateRoomModal";
+export { JoinRoomModal } from "./modals/JoinRoomModal";
+export { UserProfileModal } from "./modals/UserProfileModal";
+
+/* ============================================================================
    USER COMPONENTS
    =========================================================================== */
 export { UserProfile } from "./user/UserProfile";
