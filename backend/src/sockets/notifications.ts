@@ -1,4 +1,8 @@
-import type { AuthenticatedSocket, NotificationEventPayload, MarkNotificationReadPayload } from "../types/socket.js";
+import type {
+  AuthenticatedSocket,
+  NotificationEventPayload,
+  MarkNotificationReadPayload,
+} from "../types/socket.js";
 import { NotificationService } from "../services/index.js";
 import { AppError } from "../middleware/errorHandler.js";
 import type { NotificationType } from "../services/NotificationService.js";
@@ -23,7 +27,10 @@ export async function handleNotify(
     }
 
     if (!data.targetUserId || !data.type) {
-      throw new AppError(400, "Target user ID and notification type are required");
+      throw new AppError(
+        400,
+        "Target user ID and notification type are required",
+      );
     }
 
     // Create notification
@@ -85,7 +92,10 @@ export async function handleMarkNotificationRead(
 
     // Verify notification belongs to user
     if (notification.userId !== userId) {
-      throw new AppError(403, "You can only mark your own notifications as read");
+      throw new AppError(
+        403,
+        "You can only mark your own notifications as read",
+      );
     }
 
     // Emit notification-read to sender

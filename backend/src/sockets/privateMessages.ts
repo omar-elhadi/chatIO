@@ -1,4 +1,7 @@
-import type { AuthenticatedSocket, PrivateMessagePayload } from "../types/socket.js";
+import type {
+  AuthenticatedSocket,
+  PrivateMessagePayload,
+} from "../types/socket.js";
 import { MessageService, UserService } from "../services/index.js";
 import { AppError } from "../middleware/errorHandler.js";
 

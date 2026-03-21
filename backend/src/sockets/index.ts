@@ -1,8 +1,16 @@
 import { Server as SocketIOServer } from "socket.io";
 import { RoomService } from "../services/index.js";
 import type { AuthenticatedSocket } from "../types/socket.js";
-import { handleSendMessage, handleEditMessage, handleDeleteMessage } from "./messaging.js";
-import { handleJoinRoom, handleLeaveRoom, handleGetRoomMembers } from "./rooms.js";
+import {
+  handleSendMessage,
+  handleEditMessage,
+  handleDeleteMessage,
+} from "./messaging.js";
+import {
+  handleJoinRoom,
+  handleLeaveRoom,
+  handleGetRoomMembers,
+} from "./rooms.js";
 import {
   handleNotify,
   handleMarkNotificationRead,
@@ -27,85 +35,75 @@ export async function registerSocketHandlers(
 
   // Messaging handlers
   socket.on("send-message", (data, callback) => {
-    handleSendMessage(socket, data)
-      .catch((error) => {
-        console.error("Error in send-message handler:", error);
-      });
+    handleSendMessage(socket, data).catch((error) => {
+      console.error("Error in send-message handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   socket.on("edit-message", (data, callback) => {
-    handleEditMessage(socket, data)
-      .catch((error) => {
-        console.error("Error in edit-message handler:", error);
-      });
+    handleEditMessage(socket, data).catch((error) => {
+      console.error("Error in edit-message handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   socket.on("delete-message", (data, callback) => {
-    handleDeleteMessage(socket, data)
-      .catch((error) => {
-        console.error("Error in delete-message handler:", error);
-      });
+    handleDeleteMessage(socket, data).catch((error) => {
+      console.error("Error in delete-message handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   // Room handlers
   socket.on("join-room", (data, callback) => {
-    handleJoinRoom(socket, data)
-      .catch((error) => {
-        console.error("Error in join-room handler:", error);
-      });
+    handleJoinRoom(socket, data).catch((error) => {
+      console.error("Error in join-room handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   socket.on("leave-room", (data, callback) => {
-    handleLeaveRoom(socket, data)
-      .catch((error) => {
-        console.error("Error in leave-room handler:", error);
-      });
+    handleLeaveRoom(socket, data).catch((error) => {
+      console.error("Error in leave-room handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   socket.on("get-room-members", (data, callback) => {
-    handleGetRoomMembers(socket, data)
-      .catch((error) => {
-        console.error("Error in get-room-members handler:", error);
-      });
+    handleGetRoomMembers(socket, data).catch((error) => {
+      console.error("Error in get-room-members handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   // Notification handlers
   socket.on("notify", (data, callback) => {
-    handleNotify(socket, data)
-      .catch((error) => {
-        console.error("Error in notify handler:", error);
-      });
+    handleNotify(socket, data).catch((error) => {
+      console.error("Error in notify handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   socket.on("mark-notification-read", (data, callback) => {
-    handleMarkNotificationRead(socket, data)
-      .catch((error) => {
-        console.error("Error in mark-notification-read handler:", error);
-      });
+    handleMarkNotificationRead(socket, data).catch((error) => {
+      console.error("Error in mark-notification-read handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   socket.on("mark-all-notifications-read", (data, callback) => {
-    handleMarkAllNotificationsRead(socket, data)
-      .catch((error) => {
-        console.error("Error in mark-all-notifications-read handler:", error);
-      });
+    handleMarkAllNotificationsRead(socket, data).catch((error) => {
+      console.error("Error in mark-all-notifications-read handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 
   // Private message handlers
   socket.on("private-message", (data, callback) => {
-    handlePrivateMessage(socket, data)
-      .catch((error) => {
-        console.error("Error in private-message handler:", error);
-      });
+    handlePrivateMessage(socket, data).catch((error) => {
+      console.error("Error in private-message handler:", error);
+    });
     if (callback && typeof callback === "function") callback();
   });
 

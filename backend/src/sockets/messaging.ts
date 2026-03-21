@@ -1,4 +1,9 @@
-import type { AuthenticatedSocket, MessageEventPayload, EditMessagePayload, DeleteMessagePayload } from "../types/socket.js";
+import type {
+  AuthenticatedSocket,
+  MessageEventPayload,
+  EditMessagePayload,
+  DeleteMessagePayload,
+} from "../types/socket.js";
 import { MessageService, RoomService } from "../services/index.js";
 import { AppError } from "../middleware/errorHandler.js";
 
@@ -22,10 +27,7 @@ export async function handleSendMessage(
     }
 
     // Validate user is in room
-    const isInRoom = await RoomService.isUserInRoom(
-      data.roomId,
-      userId,
-    );
+    const isInRoom = await RoomService.isUserInRoom(data.roomId, userId);
     if (!isInRoom) {
       throw new AppError(403, "You are not a member of this room");
     }

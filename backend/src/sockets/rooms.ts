@@ -1,4 +1,8 @@
-import type { AuthenticatedSocket, RoomEventPayload, GetRoomMembersPayload } from "../types/socket.js";
+import type {
+  AuthenticatedSocket,
+  RoomEventPayload,
+  GetRoomMembersPayload,
+} from "../types/socket.js";
 import { RoomService, UserService } from "../services/index.js";
 import { AppError } from "../middleware/errorHandler.js";
 
@@ -22,10 +26,7 @@ export async function handleJoinRoom(
     }
 
     // Check if user is already in room
-    const isAlreadyInRoom = await RoomService.isUserInRoom(
-      data.roomId,
-      userId,
-    );
+    const isAlreadyInRoom = await RoomService.isUserInRoom(data.roomId, userId);
 
     // Add user to room if not already member
     if (!isAlreadyInRoom) {
@@ -169,10 +170,7 @@ export async function handleGetRoomMembers(
     }
 
     // Verify user is in room
-    const isInRoom = await RoomService.isUserInRoom(
-      data.roomId,
-      userId,
-    );
+    const isInRoom = await RoomService.isUserInRoom(data.roomId, userId);
     if (!isInRoom) {
       throw new AppError(403, "You are not a member of this room");
     }

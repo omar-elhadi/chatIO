@@ -12,6 +12,8 @@ export { Toast, type ToastInternalProps } from "./Toast";
 
 export { ToastProvider, ToastContext, useToast } from "./ToastContext";
 
+export { ErrorBoundary } from "./ErrorBoundary";
+
 // Will be updated components - keep existing exports for now
 export { LoadingSpinner } from "../ui/LoadingSpinner";
 export { Modal } from "../ui/Modal";
