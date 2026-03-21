@@ -3,6 +3,7 @@ import { verifyJWT } from "../utils/auth.js";
 import { extractTokenFromHeader } from "../utils/tokenExtractor.js";
 import { AppError } from "./errorHandler.js";
 import type { AuthenticatedRequest } from "../types/auth.js";
+import type { AuthenticatedSocket } from "../types/socket.js";
 
 /**
  * REST API middleware to verify JWT token
@@ -35,8 +36,10 @@ export const authMiddleware = (
  * Socket.IO middleware to verify JWT token
  * Extracts token from socket.handshake.auth.token
  */
-/* eslint-disable @typescript-eslint/no-explicit-any */
-export const socketAuthMiddleware = (socket: any, next: any): void => {
+export const socketAuthMiddleware = (
+  socket: AuthenticatedSocket,
+  next: (error?: Error) => void,
+): void => {
   try {
     const token = socket.handshake?.auth?.token;
 
@@ -59,7 +62,6 @@ export const socketAuthMiddleware = (socket: any, next: any): void => {
     next(new AppError(401, "Authentication failed"));
   }
 };
-/* eslint-enable @typescript-eslint/no-explicit-any */
 
 /**
  * Optional authentication middleware (doesn't fail if not authenticated)

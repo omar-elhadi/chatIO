@@ -1,4 +1,4 @@
-import { Socket } from "socket.io";
+import type { AuthenticatedSocket, NotificationEventPayload, MarkNotificationReadPayload } from "../types/socket.js";
 import { NotificationService } from "../services/index.js";
 import { AppError } from "../middleware/errorHandler.js";
 import type { NotificationType } from "../services/NotificationService.js";
@@ -8,7 +8,7 @@ import type { NotificationType } from "../services/NotificationService.js";
  * Creates notification and emits to target user
  */
 export async function handleNotify(
-  socket: Socket,
+  socket: AuthenticatedSocket,
   data: {
     targetUserId: number;
     type: NotificationType;
@@ -16,8 +16,7 @@ export async function handleNotify(
   },
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");
@@ -65,12 +64,11 @@ export async function handleNotify(
  * Marks notification as read
  */
 export async function handleMarkNotificationRead(
-  socket: Socket,
-  data: { notificationId: number },
+  socket: AuthenticatedSocket,
+  data: MarkNotificationReadPayload,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");
@@ -115,13 +113,12 @@ export async function handleMarkNotificationRead(
  * Marks all notifications as read for the user
  */
 export async function handleMarkAllNotificationsRead(
-  socket: Socket,
+  socket: AuthenticatedSocket,
   // eslint-disable-next-line @typescript-eslint/no-unused-vars
   _data?: Record<string, unknown>,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");

@@ -1,4 +1,4 @@
-import { Socket } from "socket.io";
+import type { AuthenticatedSocket, RoomEventPayload, GetRoomMembersPayload } from "../types/socket.js";
 import { RoomService, UserService } from "../services/index.js";
 import { AppError } from "../middleware/errorHandler.js";
 
@@ -7,12 +7,11 @@ import { AppError } from "../middleware/errorHandler.js";
  * Adds user to room and broadcasts user-joined event
  */
 export async function handleJoinRoom(
-  socket: Socket,
-  data: { roomId: number },
+  socket: AuthenticatedSocket,
+  data: RoomEventPayload,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");
@@ -93,12 +92,11 @@ export async function handleJoinRoom(
  * Removes user from room and broadcasts user-left event
  */
 export async function handleLeaveRoom(
-  socket: Socket,
-  data: { roomId: number },
+  socket: AuthenticatedSocket,
+  data: RoomEventPayload,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");
@@ -156,12 +154,11 @@ export async function handleLeaveRoom(
  * Fetches room and emits room-members event
  */
 export async function handleGetRoomMembers(
-  socket: Socket,
-  data: { roomId: number },
+  socket: AuthenticatedSocket,
+  data: GetRoomMembersPayload,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");

@@ -1,4 +1,4 @@
-import { Socket } from "socket.io";
+import type { AuthenticatedSocket, PrivateMessagePayload } from "../types/socket.js";
 import { MessageService, UserService } from "../services/index.js";
 import { AppError } from "../middleware/errorHandler.js";
 
@@ -7,12 +7,11 @@ import { AppError } from "../middleware/errorHandler.js";
  * Sends a private message and emits to recipient if online
  */
 export async function handlePrivateMessage(
-  socket: Socket,
-  data: { recipientId: number; content: string; attachmentUrl?: string },
+  socket: AuthenticatedSocket,
+  data: PrivateMessagePayload,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");
@@ -34,7 +33,6 @@ export async function handlePrivateMessage(
       userId,
       data.recipientId,
       data.content,
-      data.attachmentUrl,
     );
 
     // Emit message-sent to sender

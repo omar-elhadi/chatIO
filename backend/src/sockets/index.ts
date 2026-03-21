@@ -1,5 +1,6 @@
-import { Socket, Server as SocketIOServer } from "socket.io";
+import { Server as SocketIOServer } from "socket.io";
 import { RoomService } from "../services/index.js";
+import type { AuthenticatedSocket } from "../types/socket.js";
 import { handleSendMessage, handleEditMessage, handleDeleteMessage } from "./messaging.js";
 import { handleJoinRoom, handleLeaveRoom, handleGetRoomMembers } from "./rooms.js";
 import {
@@ -16,10 +17,9 @@ import { handlePrivateMessage } from "./privateMessages.js";
  */
 export async function registerSocketHandlers(
   io: SocketIOServer,
-  socket: Socket,
+  socket: AuthenticatedSocket,
 ): Promise<void> {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const userId = (socket as any).userId as number;
+  const userId = socket.userId;
   console.log(`✅ Registered handlers for authenticated user ${userId}`);
 
   // Subscribe user to their personal room for notifications

@@ -1,4 +1,4 @@
-import { Socket } from "socket.io";
+import type { AuthenticatedSocket, MessageEventPayload, EditMessagePayload, DeleteMessagePayload } from "../types/socket.js";
 import { MessageService, RoomService } from "../services/index.js";
 import { AppError } from "../middleware/errorHandler.js";
 
@@ -7,12 +7,11 @@ import { AppError } from "../middleware/errorHandler.js";
  * Validates user is in room, creates message, and emits to room
  */
 export async function handleSendMessage(
-  socket: Socket,
-  data: { roomId: number; content: string; attachmentUrl?: string },
+  socket: AuthenticatedSocket,
+  data: MessageEventPayload,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");
@@ -36,7 +35,6 @@ export async function handleSendMessage(
       data.roomId,
       userId,
       data.content,
-      data.attachmentUrl,
     );
 
     // Emit message-sent to sender
@@ -70,12 +68,11 @@ export async function handleSendMessage(
  * Validates user owns message and updates it
  */
 export async function handleEditMessage(
-  socket: Socket,
-  data: { messageId: number; content: string },
+  socket: AuthenticatedSocket,
+  data: EditMessagePayload,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");
@@ -128,12 +125,11 @@ export async function handleEditMessage(
  * Validates user owns message and deletes it
  */
 export async function handleDeleteMessage(
-  socket: Socket,
-  data: { messageId: number },
+  socket: AuthenticatedSocket,
+  data: DeleteMessagePayload,
 ) {
   try {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const userId = (socket as any).userId as number;
+    const userId = socket.userId;
 
     if (!userId) {
       throw new AppError(401, "Not authenticated");
