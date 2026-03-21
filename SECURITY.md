@@ -4,7 +4,6 @@
 
 Please do NOT open public GitHub issues for security vulnerabilities.
 
-Email: [security contact email]
 
 Include:
 - Description of vulnerability

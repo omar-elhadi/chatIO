@@ -9,10 +9,8 @@ services:
     ports:
       - "3000:3000"
       - "5173:5173"
-    environment:
-      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/chat_socketio_dev
-      JWT_SECRET: dev-secret-key
-      NODE_ENV: development
+    env_file:
+      - .env.dev
     depends_on:
       postgres:
         condition: service_healthy

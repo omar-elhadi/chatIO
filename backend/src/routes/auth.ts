@@ -6,6 +6,7 @@ import {
   hashPassword,
   verifyPassword,
   generateJWT,
+  verifyJWT,
 } from "../utils/auth.js";
 import {
   validateEmail,
@@ -78,7 +79,7 @@ router.post(
       },
     };
 
-    res.status(201).json(response);
+    res.status(201).json({ data: response });
   }),
 );
 
@@ -125,7 +126,7 @@ router.post(
       },
     };
 
-    res.json(response);
+    res.json({ data: response });
   }),
 );
 
@@ -144,7 +145,51 @@ router.post(
     }
 
     // Verify token (handled in middleware, this is just explicit verification)
-    res.json({ message: "Token is valid" });
+    res.json({ data: { message: "Token is valid" } });
+  }),
+);
+
+/**
+ * GET /api/auth/me
+ * Get current authenticated user's profile
+ * Requires valid JWT token in Authorization header
+ */
+router.get(
+  "/me",
+  asyncHandler(async (req: Request, res: Response) => {
+    const authHeader = req.headers.authorization;
+    const token = authHeader?.split(" ")[1];
+
+    if (!token) {
+      throw new AppError(401, "No token provided");
+    }
+
+    // Verify token and extract userId
+    const decoded = verifyJWT(token);
+    if (!decoded) {
+      throw new AppError(401, "Invalid or expired token");
+    }
+
+    // Fetch user from database
+    const user = await prisma.user.findUnique({
+      where: { id: decoded.userId },
+    });
+
+    if (!user) {
+      throw new AppError(404, "User not found");
+    }
+
+    // Return user data
+    res.json({
+      data: {
+        id: user.id,
+        email: user.email,
+        username: user.username,
+        avatar: user.avatar,
+        bio: user.bio,
+        createdAt: user.createdAt,
+      },
+    });
   }),
 );
 
